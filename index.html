@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELARO | ساعات فاخرة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-obsidian: #070708;
+            --bg-elevated: #111114;
+            --gold-primary: #d4af37;
+            --gold-light: #f3df99;
+            --gold-dark: #8e6d13;
+            --text-primary: #f5f3ee;
+            --text-muted: #a8a296;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .luxury-backdrop {
+            position: fixed;
+            inset: -6%;
+            width: 112%;
+            height: 112%;
+            z-index: -2;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle at 50% 12%, rgba(212, 175, 55, 0.16), transparent 46%),
+                linear-gradient(180deg, rgba(7, 7, 8, 0.72) 0%, rgba(7, 7, 8, 0.84) 55%, rgba(7, 7, 8, 0.94) 100%),
+                url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: saturate(0.75) contrast(1.08);
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        .font-brand { font-family: 'Cinzel', 'Cairo', serif; }
+
+        .liquid-glass-header {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            width: min(1152px, calc(100% - 24px));
+            z-index: 40;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(212, 175, 55, 0.05) 50%, rgba(12, 12, 15, 0.34) 100%);
+            backdrop-filter: blur(22px) saturate(165%);
+            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            border: 1px solid rgba(243, 223, 153, 0.24);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 -1px 0 rgba(212, 175, 55, 0.12),
+                0 14px 36px rgba(0, 0, 0, 0.45);
+            transform: translate3d(-50%, 0, 0) scale(1);
+            opacity: 1;
+            transition:
+                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.32s ease,
+                box-shadow 0.35s ease;
+            will-change: transform, opacity;
+        }
+
+        .liquid-glass-header.header-hidden {
+            transform: translate3d(-50%, calc(-100% - 24px), 0) scale(0.965);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(212, 175, 55, 0.03) 48%, rgba(10, 10, 13, 0.36) 100%);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 34px rgba(0, 0, 0, 0.34);
+        }
+
+        .glass-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.06) 0%, rgba(14, 14, 18, 0.44) 100%);
+            backdrop-filter: blur(14px) saturate(135%);
+            -webkit-backdrop-filter: blur(14px) saturate(135%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 30px rgba(0, 0, 0, 0.32);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(243, 223, 153, 0.52);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 42px rgba(0, 0, 0, 0.5);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 52%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 55%, #b68d22 100%);
+            color: #09090b;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
+        }
+
+        .category-card.active {
+            border-color: var(--gold-light);
+            background: linear-gradient(160deg, rgba(212, 175, 55, 0.24) 0%, rgba(16, 16, 20, 0.55) 100%);
+            box-shadow: 0 0 0 1px rgba(243, 223, 153, 0.35), 0 18px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal-backdrop {
+            background: rgba(4, 4, 6, 0.78);
+            backdrop-filter: blur(10px);
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #101014; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 999px; }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="selection:bg-[#d4af37]/30 selection:text-[#f3df99]">
+    <div class="luxury-backdrop" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header id="mainHeader" class="liquid-glass-header rounded-3xl">
+        <div class="px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 min-w-0">
+            <a href="#" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl border border-[#d4af37]/50 bg-black/35 flex items-center justify-center shadow-inner">
+                    <span class="font-brand text-lg sm:text-xl font-bold gold-text">V</span>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-brand text-sm sm:text-xl font-bold tracking-[0.16em] sm:tracking-[0.22em] gold-text leading-none">VELARO</div>
+                    <div class="hidden sm:block text-[10px] tracking-[0.22em] text-[#d6cbb2]/80 uppercase mt-1">Timeless. Elegant. You</div>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <button id="wishlistToggleBtn" type="button" onclick="toggleWishlistFilter()" class="relative px-2.5 sm:px-3.5 py-2 rounded-2xl border border-[#d4af37]/35 bg-black/35 hover:border-[#f3df99] text-[11px] sm:text-sm text-[#f3df99] transition flex items-center gap-1 shrink-0">
+                    <span>المفضلة</span>
+                    <span id="wishlistCountBadge" class="px-1.5 py-0.5 rounded-full bg-[#d4af37]/20 text-[10px] sm:text-[11px] font-bold">0</span>
+                </button>
+                <button id="adminBtn" type="button" onclick="openAdminModal()" class="px-3 sm:px-4 py-2 rounded-2xl border border-[#d4af37]/40 bg-black/40 hover:border-[#f3df99] text-[11px] sm:text-sm text-[#f3df99] transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                    <span id="adminBtnLabel">دخول المدير</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-8">
+        <div class="glass-panel rounded-[2rem] p-7 sm:p-12 text-center relative overflow-hidden">
+            <div id="promoBanner" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/35 bg-black/35 text-xs text-[#f3df99] mb-5">
+                <span class="w-2 h-2 rounded-full bg-[#d4af37]"></span>
+                <span id="promoBannerText">تشكيلة حصرية • توصيل سريع وضمان أصالة</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+                حضور يفرض <span class="gold-text">هيبته</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-sm sm:text-base text-[#d6cbb2]/90 leading-relaxed">
+                ساعات مختارة بعناية تجمع بين دقة الحركة، فخامة التفاصيل، وحضور يليق بكل مناسبة.
+            </p>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categoriesSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button type="button" data-category="classic" onclick="selectCategory('classic')" class="category-card glass-card rounded-3xl p-6 text-right flex flex-col justify-between gap-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs px-3 py-1 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/30">01</span>
+                    <span class="text-xs text-[#b9b2a3]" id="count-classic">0 ساعة</span>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-[#f5f3ee]">كلاسيكي فاخر</h2>
+                    <p class="text-xs sm:text-sm text-[#c7c0b2] mt-1">تصاميم خالدة للمناسبات والبدلات الرسمية.</p>
+                </div>
+            </button>
+
+            <button type="button" data-category="skeleton" onclick="selectCategory('skeleton')" class="category-card glass-card rounded-3xl p-6 text-right flex flex-col justify-between gap-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs px-3 py-1 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/30">02</span>
+                    <span class="text-xs text-[#b9b2a3]" id="count-skeleton">0 ساعة</span>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-[#f5f3ee]">هيكلي وجريء</h2>
+                    <p class="text-xs sm:text-sm text-[#c7c0b2] mt-1">تفاصيل ميكانيكية مكشوفة وحضور عصري لافت.</p>
+                </div>
+            </button>
+
+            <button type="button" data-category="limited" onclick="selectCategory('limited')" class="category-card glass-card rounded-3xl p-6 text-right flex flex-col justify-between gap-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs px-3 py-1 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/30">03</span>
+                    <span class="text-xs text-[#b9b2a3]" id="count-limited">0 ساعة</span>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-[#f5f3ee]">إصدار محدود</h2>
+                    <p class="text-xs sm:text-sm text-[#c7c0b2] mt-1">قطع نادرة بكميات محدودة لهواة التميز.</p>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Collection -->
+    <section id="collectionSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-20">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <h3 id="collectionTitle" class="text-2xl font-bold gold-text">كل التشكيلة</h3>
+                <p id="collectionSubtitle" class="text-xs sm:text-sm text-[#c7c0b2] mt-1">اختر ساعة لعرض تفاصيلها وطلبها مباشرة عبر واتساب.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <select id="sortSelect" onchange="renderProducts()" class="px-3.5 py-2 rounded-2xl glass-panel text-xs sm:text-sm text-[#f5f3ee] focus:outline-none focus:border-[#f3df99]">
+                    <option value="featured" class="bg-[#111114]">الترتيب: المميزة أولاً</option>
+                    <option value="price-asc" class="bg-[#111114]">السعر: من الأقل للأعلى</option>
+                    <option value="price-desc" class="bg-[#111114]">السعر: من الأعلى للأقل</option>
+                    <option value="newest" class="bg-[#111114]">الأحدث إضافة</option>
+                </select>
+                <button id="showAllBtn" onclick="resetFilters()" class="hidden px-4 py-2 rounded-2xl border border-[#d4af37]/40 bg-black/40 hover:border-[#f3df99] text-xs sm:text-sm text-[#f3df99] transition">
+                    إظهار الكل
+                </button>
+            </div>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-4" onclick="if(event.target===this) closeOrderModal()">
+        <div class="glass-panel rounded-[2rem] w-full max-w-3xl max-h-[92vh] overflow-y-auto custom-scroll p-6 sm:p-8 relative">
+            <button onclick="closeOrderModal()" class="absolute top-5 left-5 w-10 h-10 rounded-full border border-[#d4af37]/35 bg-black/50 text-[#f3df99] hover:border-[#f3df99] flex items-center justify-center">✕</button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <div class="aspect-square rounded-2xl overflow-hidden border border-[#d4af37]/25 bg-black/40">
+                        <img id="modalMainImage" src="" alt="" class="w-full h-full object-cover">
+                    </div>
+                    <div id="modalThumbnails" class="flex items-center gap-2 mt-3 overflow-x-auto pb-1"></div>
+                </div>
+
+                <div class="flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="modalCategoryBadge" class="text-xs px-3 py-1 rounded-full border border-[#d4af37]/35 text-[#f3df99] bg-black/35"></span>
+                            <button id="modalWishlistBtn" onclick="toggleWishlist(currentOrderProductId)" class="text-xs px-3 py-1 rounded-full border border-[#d4af37]/30 text-[#f3df99] hover:border-[#f3df99]">♡ حفظ</button>
+                        </div>
+                        <h3 id="modalTitle" class="text-2xl font-bold text-[#f5f3ee] mt-3"></h3>
+                        <div id="modalPrice" class="text-xl font-extrabold gold-text mt-1"></div>
+                        <p id="modalDescription" class="text-sm text-[#d6cbb2] leading-relaxed mt-3"></p>
+
+                        <div class="mt-4 p-3.5 rounded-2xl border border-[#d4af37]/20 bg-black/30 text-xs text-[#d6cbb2] space-y-1">
+                            <div>• ضمان أصالة وجودة الحركة</div>
+                            <div>• توصيل آمن ومغلف إلى جميع المحافظات</div>
+                            <div>• إمكانية تأكيد الطلب مباشرة عبر واتساب</div>
+                        </div>
+                    </div>
+
+                    <form id="orderForm" onsubmit="submitOrder(event)" class="space-y-3">
+                        <input id="customerName" type="text" required placeholder="الاسم الكامل" class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee] focus:outline-none focus:border-[#f3df99]">
+                        <input id="customerPhone" type="tel" required placeholder="رقم الهاتف (مثال: 07700000000)" class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee] focus:outline-none focus:border-[#f3df99]">
+                        <input id="customerCity" type="text" required placeholder="المحافظة / العنوان" class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee] focus:outline-none focus:border-[#f3df99]">
+                        <textarea id="customerNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)" class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee] focus:outline-none focus:border-[#f3df99]"></textarea>
+
+                        <div class="flex gap-2 pt-1">
+                            <button type="submit" class="flex-1 py-3 rounded-2xl gold-btn text-sm">إرسال الطلب عبر واتساب</button>
+                            <button type="button" onclick="shareCurrentProduct()" class="px-4 py-3 rounded-2xl border border-[#d4af37]/40 bg-black/40 text-xs text-[#f3df99] hover:border-[#f3df99]">مشاركة</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-4" onclick="if(event.target===this) closeAdminModal()">
+        <div class="glass-panel rounded-[2rem] w-full max-w-5xl max-h-[92vh] overflow-y-auto custom-scroll p-6 sm:p-8 relative">
+            <button onclick="closeAdminModal()" class="absolute top-5 left-5 w-10 h-10 rounded-full border border-[#d4af37]/35 bg-black/50 text-[#f3df99] hover:border-[#f3df99] flex items-center justify-center">✕</button>
+
+            <div id="adminLoginView" class="max-w-md mx-auto py-8 text-center">
+                <h3 class="text-2xl font-bold gold-text mb-2">لوحة إدارة VELARO</h3>
+                <p class="text-xs text-[#c7c0b2] mb-6">أدخل رمز الدخول لإدارة الساعات وإعدادات المتجر.</p>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <input id="adminPassInput" type="password" required placeholder="رمز المدير (الافتراضي: velaro2026)" class="w-full px-4 py-3 rounded-2xl bg-black/50 border border-[#d4af37]/30 text-sm text-center text-[#f5f3ee] focus:outline-none focus:border-[#f3df99]">
+                    <button type="submit" class="w-full py-3 rounded-2xl gold-btn text-sm">دخول</button>
+                </form>
+            </div>
+
+            <div id="adminDashboardView" class="hidden space-y-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#d4af37]/20 pb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold gold-text">إدارة المتجر</h3>
+                        <p class="text-xs text-[#c7c0b2]">إضافة الساعات، معاينتها، تعديل الإعدادات، ومزامنة البيانات.</p>
+                    </div>
+                    <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl border border-red-400/40 text-xs text-red-300 hover:bg-red-500/10">تسجيل الخروج</button>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 space-y-4">
+                    <h4 class="text-base font-bold text-[#f3df99]">إعدادات المتجر والواتساب</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs text-[#c7c0b2] mb-1">رقم واتساب الطلبات (بالصيغة الدولية)</label>
+                            <input id="settingWhatsapp" type="text" placeholder="9647700000000" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-[#c7c0b2] mb-1">العملة</label>
+                            <input id="settingCurrency" type="text" placeholder="د.ع" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-[#c7c0b2] mb-1">نص الشريط العلوي</label>
+                            <input id="settingPromo" type="text" placeholder="تشكيلة حصرية • توصيل سريع" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                        </div>
+                    </div>
+                    <button onclick="saveStoreSettings()" class="px-5 py-2.5 rounded-xl gold-btn text-xs">حفظ الإعدادات</button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <form id="productForm" onsubmit="saveProduct(event)" class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 id="productFormTitle" class="text-base font-bold text-[#f3df99]">إضافة ساعة جديدة</h4>
+                            <button type="button" onclick="resetProductForm()" class="text-xs text-[#c7c0b2] hover:text-[#f3df99]">تفريغ الحقول</button>
+                        </div>
+                        <input type="hidden" id="editProductId">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input id="prodName" type="text" required oninput="updateLivePreview()" placeholder="اسم الساعة" class="px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                            <select id="prodCategory" onchange="updateLivePreview()" class="px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                                <option value="classic" class="bg-[#111114]">كلاسيكي فاخر</option>
+                                <option value="skeleton" class="bg-[#111114]">هيكلي وجريء</option>
+                                <option value="limited" class="bg-[#111114]">إصدار محدود</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input id="prodPrice" type="number" required min="0" oninput="updateLivePreview()" placeholder="السعر" class="px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                            <input id="prodImageUrl" type="text" oninput="updateLivePreview()" placeholder="رابط صورة إضافي (اختياري)" class="px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-[#c7c0b2] mb-1">رفع صور من الجهاز (يتم ضغطها تلقائياً)</label>
+                            <input id="prodImageFiles" type="file" accept="image/*" multiple onchange="handleImageUpload(event)" class="w-full text-xs text-[#d6cbb2] file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-[#d4af37]/20 file:text-[#f3df99]">
+                        </div>
+                        <textarea id="prodDesc" rows="2" oninput="updateLivePreview()" placeholder="وصف مختصر للساعة" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]"></textarea>
+                        <button type="submit" class="w-full py-3 rounded-xl gold-btn text-sm">حفظ الساعة</button>
+                    </form>
+
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+                        <div class="text-xs text-[#f3df99] font-bold mb-2">معاينة حية للبطاقة</div>
+                        <div id="livePreviewCard" class="rounded-2xl overflow-hidden border border-[#d4af37]/25 bg-black/40"></div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-base font-bold text-[#f3df99]">تصدير / استيراد بيانات الساعات (JSON)</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="exportProductsJson()" class="px-3.5 py-2 rounded-xl border border-[#d4af37]/40 text-xs text-[#f3df99]">تصدير JSON</button>
+                            <button onclick="importProductsJson()" class="px-3.5 py-2 rounded-xl border border-[#d4af37]/40 text-xs text-[#f3df99]">استيراد من الحقل</button>
+                        </div>
+                    </div>
+                    <textarea id="jsonSyncArea" rows="3" placeholder="الصق JSON هنا للاستيراد أو اضغط تصدير JSON..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-[#d4af37]/25 text-xs font-mono text-[#f5f3ee]"></textarea>
+                </div>
+
+                <div id="adminProductsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-notification glass-panel px-5 py-3 rounded-2xl text-xs sm:text-sm text-[#f3df99] border border-[#d4af37]/50"></div>
+
+    <script>
+        const STORAGE_KEYS = {
+            products: 'velaro_products_v1',
+            settings: 'velaro_settings_v1',
+            wishlist: 'velaro_wishlist_v1',
+            adminAuth: 'velaro_admin_auth_v1'
+        };
+
+        const DEFAULT_SETTINGS = {
+            whatsapp: '9647700000000',
+            currency: 'د.ع',
+            promo: 'تشكيلة حصرية • توصيل سريع وضمان أصالة'
+        };
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'vel-royal-gold',
+                name: 'فيلارو رويال الذهبية',
+                category: 'classic',
+                price: 285000,
+                description: 'مينا ذهبي مصقول مع سوار جلدي فاخر وحركة دقيقة تناسب الإطلالات الرسمية.',
+                images: [
+                    'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=80'
+                ],
+                createdAt: 1700000001
+            },
+            {
+                id: 'vel-skeleton-noir',
+                name: 'فيلارو سكيليتون نوار',
+                category: 'skeleton',
+                price: 340000,
+                description: 'تصميم هيكلي مكشوف يبرز التروس الداخلية بإطار أسود مطفي ولمسات ذهبية.',
+                images: [
+                    'https://images.unsplash.com/photo-1614164185128-e4aa99c436b7?auto=format&fit=crop&w=900&q=80'
+                ],
+                createdAt: 1700000002
+            },
+            {
+                id: 'vel-sovereign-ltd',
+                name: 'فيلارو سيفرين إصدار محدود',
+                category: 'limited',
+                price: 490000,
+                description: 'إصدار مرقم محدود يجمع بين الفولاذ المصقول وزجاج الياقوت المقاوم للخدش.',
+                images: [
+                    'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=900&q=80'
+                ],
+                createdAt: 1700000003
+            }
+        ];
+
+        const CATEGORY_LABELS = {
+            classic: 'كلاسيكي فاخر',
+            skeleton: 'هيكلي وجريء',
+            limited: 'إصدار محدود'
+        };
+
+        let products = loadProducts();
+        let settings = loadSettings();
+        let wishlist = loadWishlist();
+        let activeCategory = null;
+        let onlyWishlist = false;
+        let currentOrderProductId = null;
+        let uploadedDraftImages = [];
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeAttr(str = '') {
+            return escapeHtml(str).replace(/`/g, '&#96;');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        function loadProducts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.products);
+                if (!raw) return [...DEFAULT_PRODUCTS];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PRODUCTS];
+            } catch {
+                return [...DEFAULT_PRODUCTS];
+            }
+        }
+
+        function saveProducts() {
+            localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+        }
+
+        function loadSettings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.settings);
+                return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+            } catch {
+                return { ...DEFAULT_SETTINGS };
+            }
+        }
+
+        function loadWishlist() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.wishlist);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveWishlist() {
+            localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist));
+            updateWishlistBadge();
+        }
+
+        function updateWishlistBadge() {
+            document.getElementById('wishlistCountBadge').textContent = wishlist.length;
+        }
+
+        function formatPrice(price) {
+            const num = Number(price) || 0;
+            return `${num.toLocaleString('ar-IQ')} ${escapeHtml(settings.currency)}`;
+        }
+
+        function applySettingsToUI() {
+            document.getElementById('promoBannerText').textContent = settings.promo || DEFAULT_SETTINGS.promo;
+            document.getElementById('settingWhatsapp').value = settings.whatsapp || '';
+            document.getElementById('settingCurrency').value = settings.currency || 'د.ع';
+            document.getElementById('settingPromo').value = settings.promo || '';
+        }
+
+        function saveStoreSettings() {
+            settings = {
+                whatsapp: (document.getElementById('settingWhatsapp').value || DEFAULT_SETTINGS.whatsapp).replace(/\D/g, ''),
+                currency: (document.getElementById('settingCurrency').value || DEFAULT_SETTINGS.currency).trim(),
+                promo: (document.getElementById('settingPromo').value || DEFAULT_SETTINGS.promo).trim()
+            };
+            localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+            applySettingsToUI();
+            renderProducts();
+            showToast('تم حفظ إعدادات المتجر');
+        }
+
+        function updateCategoryCounts() {
+            ['classic', 'skeleton', 'limited'].forEach((cat) => {
+                const count = products.filter((p) => p.category === cat).length;
+                const el = document.getElementById(`count-${cat}`);
+                if (el) el.textContent = `${count} ساعة`;
+            });
+        }
+
+        function selectCategory(category) {
+            onlyWishlist = false;
+            activeCategory = activeCategory === category ? null : category;
+            document.querySelectorAll('.category-card').forEach((card) => {
+                card.classList.toggle('active', card.dataset.category === activeCategory);
+            });
+            renderProducts();
+        }
+
+        function toggleWishlistFilter() {
+            onlyWishlist = !onlyWishlist;
+            if (onlyWishlist) {
+                activeCategory = null;
+                document.querySelectorAll('.category-card').forEach((card) => card.classList.remove('active'));
+            }
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = null;
+            onlyWishlist = false;
+            document.getElementById('sortSelect').value = 'featured';
+            document.querySelectorAll('.category-card').forEach((card) => card.classList.remove('active'));
+            renderProducts();
+        }
+
+        function toggleWishlist(productId) {
+            if (!productId) return;
+            const exists = wishlist.includes(productId);
+            wishlist = exists ? wishlist.filter((id) => id !== productId) : [...wishlist, productId];
+            saveWishlist();
+            renderProducts();
+            syncModalWishlistButton();
+            showToast(exists ? 'تمت الإزالة من المفضلة' : 'تمت الإضافة إلى المفضلة');
+        }
+
+        function syncModalWishlistButton() {
+            const btn = document.getElementById('modalWishlistBtn');
+            if (!btn || !currentOrderProductId) return;
+            const saved = wishlist.includes(currentOrderProductId);
+            btn.textContent = saved ? '♥ محفوظة' : '♡ حفظ';
+        }
+
+        function getSortedProducts(list) {
+            const sortBy = document.getElementById('sortSelect').value;
+            const copy = [...list];
+            if (sortBy === 'price-asc') return copy.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+            if (sortBy === 'price-desc') return copy.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+            if (sortBy === 'newest') return copy.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+            return copy;
+        }
+
+        function renderProducts() {
+            updateCategoryCounts();
+            updateWishlistBadge();
+
+            let filtered = [...products];
+            const titleEl = document.getElementById('collectionTitle');
+            const showAllBtn = document.getElementById('showAllBtn');
+
+            if (onlyWishlist) {
+                filtered = filtered.filter((p) => wishlist.includes(p.id));
+                titleEl.textContent = 'المفضلة';
+                showAllBtn.classList.remove('hidden');
+            } else if (activeCategory) {
+                filtered = filtered.filter((p) => p.category === activeCategory);
+                titleEl.textContent = CATEGORY_LABELS[activeCategory] || 'التشكيلة';
+                showAllBtn.classList.remove('hidden');
+            } else {
+                titleEl.textContent = 'كل التشكيلة';
+                showAllBtn.classList.add('hidden');
+            }
+
+            filtered = getSortedProducts(filtered);
+            const grid = document.getElementById('productsGrid');
+
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-panel rounded-3xl p-10 text-center text-sm text-[#c7c0b2]">
+                        ${onlyWishlist ? 'قائمة المفضلة فارغة حالياً.' : 'لا توجد ساعات في هذا القسم حالياً.'}
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((p) => {
+                const img = (p.images && p.images[0]) || DEFAULT_PRODUCTS[0].images[0];
+                const isSaved = wishlist.includes(p.id);
+                return `
+                    <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                        <div class="relative aspect-[4/3] bg-black/40 overflow-hidden cursor-pointer" onclick="openOrderModal('${escapeAttr(p.id)}')">
+                            <img src="${escapeAttr(img)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover">
+                            <button type="button" onclick="event.stopPropagation(); toggleWishlist('${escapeAttr(p.id)}')" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-black/55 border border-[#d4af37]/40 text-[#f3df99] flex items-center justify-center text-sm">
+                                ${isSaved ? '♥' : '♡'}
+                            </button>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="text-[11px] text-[#f3df99]/80 mb-1">${escapeHtml(CATEGORY_LABELS[p.category] || '')}</div>
+                                <h4 class="text-lg font-bold text-[#f5f3ee]">${escapeHtml(p.name)}</h4>
+                                <p class="text-xs text-[#c7c0b2] mt-1 line-clamp-2">${escapeHtml(p.description || '')}</p>
+                                <div class="text-[11px] text-[#d4af37]/90 mt-2">ضمان أصالة • توصيل سريع</div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-[#d4af37]/15">
+                                <span class="font-extrabold gold-text text-base">${formatPrice(p.price)}</span>
+                                <button type="button" onclick="openOrderModal('${escapeAttr(p.id)}')" class="px-4 py-2 rounded-xl gold-btn text-xs">طلب الآن</button>
+                            </div>
+                        </div>
+                    </article>`;
+            }).join('');
+        }
+
+        function openOrderModal(productId) {
+            const product = products.find((p) => p.id === productId);
+            if (!product) return;
+            currentOrderProductId = product.id;
+
+            const imgs = (product.images && product.images.length) ? product.images : [DEFAULT_PRODUCTS[0].images[0]];
+            document.getElementById('modalMainImage').src = imgs[0];
+            document.getElementById('modalCategoryBadge').textContent = CATEGORY_LABELS[product.category] || '';
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').textContent = formatPrice(product.price);
+            document.getElementById('modalDescription').textContent = product.description || '';
+
+            const thumbs = document.getElementById('modalThumbnails');
+            thumbs.innerHTML = imgs.map((src, i) => `
+                <button type="button" onclick="document.getElementById('modalMainImage').src='${escapeAttr(src)}'" class="w-16 h-16 rounded-xl overflow-hidden border ${i === 0 ? 'border-[#f3df99]' : 'border-[#d4af37]/25'} shrink-0">
+                    <img src="${escapeAttr(src)}" class="w-full h-full object-cover">
+                </button>`).join('');
+
+            syncModalWishlistButton();
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setHeaderVisibility(true);
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const product = products.find((p) => p.id === currentOrderProductId);
+            if (!product) return;
+
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const city = document.getElementById('customerCity').value.trim();
+            const notes = document.getElementById('customerNotes').value.trim();
+
+            const msg = [
+                'طلب جديد من متجر VELARO:',
+                `الساعة: ${product.name}`,
+                `السعر: ${Number(product.price).toLocaleString('ar-IQ')} ${settings.currency}`,
+                `الاسم: ${name}`,
+                `الهاتف: ${phone}`,
+                `العنوان: ${city}`,
+                notes ? `ملاحظات: ${notes}` : ''
+            ].filter(Boolean).join('\n');
+
+            const waPhone = (settings.whatsapp || DEFAULT_SETTINGS.whatsapp).replace(/\D/g, '');
+            const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+            const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+                window.location.href = waUrl;
+            }
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setHeaderVisibility(true);
+            syncAdminView();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function syncAdminView() {
+            const isAuthed = sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1';
+            document.getElementById('adminLoginView').classList.toggle('hidden', isAuthed);
+            document.getElementById('adminDashboardView').classList.toggle('hidden', !isAuthed);
+            document.getElementById('adminBtnLabel').textContent = isAuthed ? 'لوحة المدير' : 'دخول المدير';
+            if (isAuthed) {
+                applySettingsToUI();
+                renderAdminProducts();
+                updateLivePreview();
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('adminPassInput').value.trim();
+            if (pass === 'velaro2026' || pass === '1234') {
+                sessionStorage.setItem(STORAGE_KEYS.adminAuth, '1');
+                document.getElementById('adminPassInput').value = '';
+                syncAdminView();
+                showToast('تم تسجيل الدخول');
+            } else {
+                showToast('رمز الدخول غير صحيح');
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem(STORAGE_KEYS.adminAuth);
+            syncAdminView();
+        }
+
+        function compressImageFile(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxDim = 900;
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.8));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleImageUpload(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            const compressed = await Promise.all(files.map(compressImageFile));
+            uploadedDraftImages = [...uploadedDraftImages, ...compressed];
+            updateLivePreview();
+            showToast(`تم تجهيز ${compressed.length} صورة`);
+        }
+
+        function updateLivePreview() {
+            const name = document.getElementById('prodName').value.trim() || 'اسم الساعة';
+            const category = document.getElementById('prodCategory').value;
+            const price = document.getElementById('prodPrice').value || 0;
+            const extraUrl = document.getElementById('prodImageUrl').value.trim();
+            const desc = document.getElementById('prodDesc').value.trim() || 'وصف مختصر للساعة...';
+
+            const imgs = [...uploadedDraftImages];
+            if (extraUrl) imgs.unshift(extraUrl);
+            const cover = imgs[0] || DEFAULT_PRODUCTS[0].images[0];
+
+            document.getElementById('livePreviewCard').innerHTML = `
+                <img src="${escapeAttr(cover)}" class="w-full aspect-[4/3] object-cover">
+                <div class="p-4 space-y-1.5">
+                    <div class="text-[11px] text-[#f3df99]">${escapeHtml(CATEGORY_LABELS[category] || '')}</div>
+                    <div class="font-bold text-sm text-[#f5f3ee]">${escapeHtml(name)}</div>
+                    <div class="text-xs text-[#c7c0b2] line-clamp-2">${escapeHtml(desc)}</div>
+                    <div class="font-extrabold gold-text text-sm pt-1">${formatPrice(price)}</div>
+                </div>`;
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editProductId').value;
+            const name = document.getElementById('prodName').value.trim();
+            const category = document.getElementById('prodCategory').value;
+            const price = Number(document.getElementById('prodPrice').value) || 0;
+            const extraUrl = document.getElementById('prodImageUrl').value.trim();
+            const description = document.getElementById('prodDesc').value.trim();
+
+            const existing = editId ? products.find((p) => p.id === editId) : null;
+            const images = [...uploadedDraftImages];
+            if (extraUrl && !images.includes(extraUrl)) images.unshift(extraUrl);
+            if (!images.length) images.push(...(existing?.images || [DEFAULT_PRODUCTS[0].images[0]]));
+
+            if (existing) {
+                existing.name = name;
+                existing.category = category;
+                existing.price = price;
+                existing.description = description;
+                existing.images = images;
+                showToast('تم تحديث الساعة');
+            } else {
+                products.unshift({
+                    id: `vel-${Date.now()}`,
+                    name,
+                    category,
+                    price,
+                    description,
+                    images,
+                    createdAt: Date.now()
+                });
+                showToast('تمت إضافة الساعة');
+            }
+
+            saveProducts();
+            renderProducts();
+            renderAdminProducts();
+            resetProductForm();
+        }
+
+        function editProduct(id) {
+            const p = products.find((item) => item.id === id);
+            if (!p) return;
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('productFormTitle').textContent = 'تعديل الساعة';
+            document.getElementById('prodName').value = p.name;
+            document.getElementById('prodCategory').value = p.category;
+            document.getElementById('prodPrice').value = p.price;
+            document.getElementById('prodDesc').value = p.description || '';
+            document.getElementById('prodImageUrl').value = '';
+            uploadedDraftImages = [...(p.images || [])];
+            updateLivePreview();
+        }
+
+        function deleteProduct(id) {
+            products = products.filter((p) => p.id !== id);
+            saveProducts();
+            renderProducts();
+            renderAdminProducts();
+            showToast('تم حذف الساعة');
+        }
+
+        function resetProductForm() {
+            document.getElementById('productForm').reset();
+            document.getElementById('editProductId').value = '';
+            document.getElementById('productFormTitle').textContent = 'إضافة ساعة جديدة';
+            uploadedDraftImages = [];
+            updateLivePreview();
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('adminProductsList');
+            list.innerHTML = products.map((p) => `
+                <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3">
+                    <img src="${escapeAttr((p.images && p.images[0]) || DEFAULT_PRODUCTS[0].images[0])}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <div class="font-bold text-sm text-[#f5f3ee] truncate">${escapeHtml(p.name)}</div>
+                        <div class="text-xs gold-text">${formatPrice(p.price)}</div>
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="editProduct('${escapeAttr(p.id)}')" class="text-[11px] px-2.5 py-1 rounded-lg border border-[#d4af37]/40 text-[#f3df99]">تعديل</button>
+                            <button onclick="deleteProduct('${escapeAttr(p.id)}')" class="text-[11px] px-2.5 py-1 rounded-lg border border-red-400/40 text-red-300">حذف</button>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+
+        function exportProductsJson() {
+            const area = document.getElementById('jsonSyncArea');
+            area.value = JSON.stringify(products, null, 2);
+            area.select();
+            showToast('تم تصدير JSON');
+        }
+
+        function importProductsJson() {
+            try {
+                const raw = document.getElementById('jsonSyncArea').value.trim();
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) throw new Error('Invalid');
+                products = parsed;
+                saveProducts();
+                renderProducts();
+                renderAdminProducts();
+                showToast('تم استيراد الساعات بنجاح');
+            } catch {
+                showToast('صيغة JSON غير صالحة');
+            }
+        }
+
+        const headerEl = document.getElementById('mainHeader');
+        let lastScrollY = window.scrollY;
+        let accumulatedUp = 0;
+
+        function setHeaderVisibility(visible) {
+            headerEl.classList.toggle('header-hidden', !visible);
+        }
+
+        window.addEventListener('scroll', () => {
+            const currentY = window.scrollY;
+            const delta = currentY - lastScrollY;
+
+            if (currentY <= 40) {
+                setHeaderVisibility(true);
+                accumulatedUp = 0;
+            } else if (delta > 6) {
+                setHeaderVisibility(false);
+                accumulatedUp = 0;
+            } else if (delta < -4) {
+                accumulatedUp += Math.abs(delta);
+                if (accumulatedUp >= 26) {
+                    setHeaderVisibility(true);
+                }
+            }
+            lastScrollY = currentY;
+        }, { passive: true });
+
+        applySettingsToUI();
+        renderProducts();
+        syncAdminView();
+    </script>
+</body>
+</html>
