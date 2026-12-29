@@ -310,7 +310,15 @@
 
                         <div class="flex gap-2 pt-1">
                             <button type="submit" class="flex-1 py-3 rounded-2xl gold-btn text-sm">إرسال الطلب عبر واتساب</button>
-                            <button type="button" onclick="shareCurrentProduct()" class="px-4 py-3 rounded-2xl border border-[#d4af37]/40 bg-black/40 text-xs text-[#f3df99] hover:border-[#f3df99]">مشاركة</button>
+                            <button type="button" onclick="copyOrderSummary()" class="px-3.5 py-3 rounded-2xl border border-[#d4af37]/40 bg-black/40 text-xs text-[#f3df99] hover:border-[#f3df99]">نسخ الطلب</button>
+                            <button type="button" onclick="shareCurrentProduct()" class="px-3.5 py-3 rounded-2xl border border-[#d4af37]/40 bg-black/40 text-xs text-[#f3df99] hover:border-[#f3df99]">مشاركة</button>
+                        </div>
+                        <div id="orderFallbackBox" class="hidden p-3 rounded-2xl border border-[#d4af37]/30 bg-black/45 text-xs text-[#d6cbb2] space-y-2">
+                            <div>إذا لم يفتح واتساب تلقائياً، انسخ نص الطلب أو افتحه مباشرة:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="openWhatsappDirect()" class="px-3 py-1.5 rounded-xl gold-btn text-[11px]">فتح تطبيق واتساب</button>
+                                <button type="button" onclick="copyOrderSummary()" class="px-3 py-1.5 rounded-xl border border-[#d4af37]/40 text-[11px] text-[#f3df99]">نسخ نص الطلب</button>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -925,76 +933,81 @@
                     </article>`;
             }).join('');
         }
-
-        function openOrderModal(productId) {
-            const product = products.find((p) => p.id === productId);
-            if (!product) return;
-            currentOrderProductId = product.id;
-
-            const imgs = (product.images && product.images.length) ? product.images : [DEFAULT_PRODUCTS[0].images[0]];
-            document.getElementById('modalMainImage').src = imgs[0];
-            document.getElementById('modalCategoryBadge').textContent = CATEGORY_LABELS[product.category] || '';
-            document.getElementById('modalTitle').textContent = product.name;
-            document.getElementById('modalPrice').textContent = formatPrice(product.price);
-            document.getElementById('modalDescription').textContent = product.description || '';
-
-            const thumbs = document.getElementById('modalThumbnails');
-            thumbs.innerHTML = imgs.map((src, i) => `
-                <button type="button" onclick="document.getElementById('modalMainImage').src='${escapeAttr(src)}'" class="w-16 h-16 rounded-xl overflow-hidden border ${i === 0 ? 'border-[#f3df99]' : 'border-[#d4af37]/25'} shrink-0">
-                    <img src="${escapeAttr(src)}" class="w-full h-full object-cover">
-                </button>`).join('');
-
-            syncModalWishlistButton();
-            const modal = document.getElementById('orderModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setHeaderVisibility(true);
-        }
-
-        function closeOrderModal() {
-            const modal = document.getElementById('orderModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function shareCurrentProduct() {
+        function buildOrderMessage() {
             const product = products.find((p) => p.id === currentOrderProductId);
-            if (!product) return;
-            const text = `${product.name} - ${Number(product.price).toLocaleString('ar-IQ')} ${settings.currency}\n${window.location.href}`;
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast('تم نسخ رابط الساعة');
-        }
-
-        function submitOrder(e) {
-            e.preventDefault();
-            const product = products.find((p) => p.id === currentOrderProductId);
-            if (!product) return;
+            if (!product) return '';
 
             const name = document.getElementById('customerName').value.trim();
             const phone = document.getElementById('customerPhone').value.trim();
             const city = document.getElementById('customerCity').value.trim();
             const notes = document.getElementById('customerNotes').value.trim();
+            const coverImage = (product.images && product.images[0]) || '';
+            const imageLine = /^https?:\/\//i.test(coverImage)
+                ? `صورة الساعة: ${coverImage}`
+                : (coverImage ? 'صورة الساعة: مرفقة داخل المتجر (صورة مرفوعة)' : '');
 
-            const msg = [
+            return [
                 'طلب جديد من متجر VELARO:',
                 `الساعة: ${product.name}`,
                 `السعر: ${Number(product.price).toLocaleString('ar-IQ')} ${settings.currency}`,
-                `الاسم: ${name}`,
-                `الهاتف: ${phone}`,
-                `العنوان: ${city}`,
+                imageLine,
+                name ? `الاسم: ${name}` : '',
+                phone ? `الهاتف: ${phone}` : '',
+                city ? `العنوان: ${city}` : '',
                 notes ? `ملاحظات: ${notes}` : ''
             ].filter(Boolean).join('\n');
+        }
+
+        function copyTextFallback(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+        }
+
+        function copyOrderSummary() {
+            const msg = buildOrderMessage();
+            if (!msg) return;
+            copyTextFallback(msg);
+            showToast('تم نسخ تفاصيل الطلب');
+        }
+
+        function openWhatsappDirect() {
+            const msg = buildOrderMessage();
+            if (!msg) return;
+            const waPhone = (settings.whatsapp || DEFAULT_SETTINGS.whatsapp).replace(/\D/g, '');
+            window.location.href = `whatsapp://send?phone=${waPhone}&text=${encodeURIComponent(msg)}`;
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const msg = buildOrderMessage();
+            if (!msg) return;
 
             const waPhone = (settings.whatsapp || DEFAULT_SETTINGS.whatsapp).replace(/\D/g, '');
-            const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
-            const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+            const encodedMsg = encodeURIComponent(msg);
+            const apiUrl = `https://api.whatsapp.com/send?phone=${waPhone}&text=${encodedMsg}`;
+
+            const fallbackBox = document.getElementById('orderFallbackBox');
+            if (fallbackBox) fallbackBox.classList.remove('hidden');
+
+            const isInAppBrowser = /Instagram|FBAN|FBAV|TikTok|Line|Snapchat/i.test(navigator.userAgent || '');
+            if (isInAppBrowser) {
+                window.location.href = `whatsapp://send?phone=${waPhone}&text=${encodedMsg}`;
+                setTimeout(() => {
+                    window.open(apiUrl, '_blank', 'noopener,noreferrer');
+                }, 600);
+                return;
+            }
+
+            const opened = window.open(apiUrl, '_blank', 'noopener,noreferrer');
             if (!opened) {
-                window.location.href = waUrl;
+                window.location.href = apiUrl;
             }
         }
 
@@ -1258,7 +1271,7 @@
             toggleWishlistFilter, openAdminModal, closeAdminModal,
             selectCategory, resetFilters, renderProducts,
             toggleWishlist, openOrderModal, closeOrderModal,
-            submitOrder, shareCurrentProduct, handleAdminLogin,
+            submitOrder, copyOrderSummary, openWhatsappDirect, shareCurrentProduct, handleAdminLogin,
             logoutAdmin, saveStoreSettings, saveProduct,
             editProduct, deleteProduct, resetProductForm,
             handleImageUpload, updateLivePreview,
