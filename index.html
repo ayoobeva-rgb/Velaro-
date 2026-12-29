@@ -30,33 +30,84 @@
         }
 
         * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+            max-width: 100%;
+        }
 
         body {
             font-family: 'Cairo', sans-serif;
             background-color: var(--bg-obsidian);
             color: var(--text-primary);
             min-height: 100vh;
-            overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
             position: relative;
         }
 
         .luxury-backdrop {
             position: fixed;
-            inset: -6%;
-            width: 112%;
-            height: 112%;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             z-index: -2;
             pointer-events: none;
+            background-color: #070708;
             background-image:
-                radial-gradient(circle at 50% 12%, rgba(212, 175, 55, 0.16), transparent 46%),
-                linear-gradient(180deg, rgba(7, 7, 8, 0.72) 0%, rgba(7, 7, 8, 0.84) 55%, rgba(7, 7, 8, 0.94) 100%),
-                url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1600&q=80');
-            background-size: cover;
-            background-position: center;
-            filter: saturate(0.75) contrast(1.08);
+                radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.14), transparent 48%),
+                radial-gradient(circle at 50% 85%, rgba(142, 109, 19, 0.08), transparent 55%),
+                linear-gradient(180deg, rgba(7, 7, 8, 0.65) 0%, rgba(7, 7, 8, 0.92) 100%);
+            overflow: hidden;
             transform: translateZ(0);
             will-change: transform;
+        }
+
+        .luxury-backdrop::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.22;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%23f3df99' stroke-width='1.35'%3E%3Cpath d='M50 48 L85 126 L120 48' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 170px 170px;
+            mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.25) 100%);
+            -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.25) 100%);
+        }
+
+        .luxury-backdrop::after {
+            content: 'V';
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Cinzel', serif;
+            font-size: clamp(23rem, 68vw, 46rem);
+            font-weight: 700;
+            line-height: 1;
+            color: rgba(212, 175, 55, 0.055);
+            -webkit-text-stroke: 2px rgba(243, 223, 153, 0.28);
+            text-shadow: 0 0 110px rgba(243, 223, 153, 0.16);
+            user-select: none;
+        }
+
+        /* Cinematic ambient backlight behind category strip and watch podiums */
+        .cinema-stage-glow {
+            position: relative;
+            overflow-x: clip;
+        }
+        .cinema-stage-glow::before {
+            content: '';
+            position: absolute;
+            inset: -24px 0;
+            border-radius: 2.75rem;
+            background:
+                radial-gradient(ellipse 68% 52% at 50% 18%, rgba(243, 223, 153, 0.2), rgba(212, 175, 55, 0.08) 48%, transparent 76%),
+                radial-gradient(ellipse 46% 38% at 18% 72%, rgba(212, 175, 55, 0.11), transparent 72%),
+                radial-gradient(ellipse 46% 38% at 82% 76%, rgba(142, 109, 19, 0.14), transparent 74%);
+            filter: blur(34px);
+            opacity: 0.92;
+            pointer-events: none;
+            z-index: -1;
         }
 
         .font-brand { font-family: 'Cinzel', 'Cairo', serif; }
@@ -113,6 +164,322 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 42px rgba(0, 0, 0, 0.5);
         }
 
+        .editorial-card {
+            display: grid;
+            grid-template-columns: 128px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 12px;
+            border-radius: 1.5rem;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(12, 12, 16, 0.72) 100%);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        @media (min-width: 640px) {
+            .editorial-card {
+                grid-template-columns: 170px 1fr;
+                gap: 20px;
+                padding: 16px;
+                border-radius: 1.75rem;
+            }
+        }
+
+        .editorial-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(243, 223, 153, 0.55);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(243, 223, 153, 0.16);
+        }
+
+        .editorial-img-wrap {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            background: #0a0a0d;
+            border: 1px solid rgba(243, 223, 153, 0.2);
+        }
+
+        .editorial-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .editorial-card:hover .editorial-img-wrap img {
+            transform: scale(1.07);
+        }
+
+        .vault-card {
+            position: relative;
+            border-radius: 2rem;
+            padding: 1px;
+            background: linear-gradient(145deg, rgba(243, 223, 153, 0.55) 0%, rgba(212, 175, 55, 0.12) 40%, rgba(255, 255, 255, 0.08) 100%);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+
+        .vault-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 32px 75px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 175, 55, 0.16);
+        }
+
+        .vault-inner {
+            position: relative;
+            border-radius: calc(2rem - 1px);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 58%),
+                linear-gradient(180deg, #101014 0%, #070709 100%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .vault-media {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: #060608;
+        }
+
+        .vault-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+        }
+
+        .vault-card:hover .vault-media img {
+            transform: scale(1.08);
+            filter: contrast(1.05) saturate(1.08);
+        }
+
+        .vault-media::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(7, 7, 9, 0.28) 0%, transparent 32%, rgba(7, 7, 9, 0.92) 96%);
+            pointer-events: none;
+        }
+
+        .vault-sheen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 20%, rgba(243, 223, 153, 0.14) 50%, transparent 80%);
+            transform: translateX(120%);
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .vault-card:hover .vault-sheen {
+            transform: translateX(-120%);
+        }
+
+        .podium-card {
+            position: relative;
+            border-radius: 1.55rem;
+            background: linear-gradient(180deg, rgba(22, 22, 28, 0.85) 0%, rgba(9, 9, 12, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.68),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            --reveal-y: 0px;
+            --reveal-scale: 1;
+            --scroll-lift: 0px;
+            --zone-scale: 1;
+            --zone-opacity: 1;
+            opacity: 1;
+            transform: translate3d(0, calc(var(--reveal-y) + var(--scroll-lift)), 0) scale(calc(var(--reveal-scale) * var(--zone-scale))) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+            transition:
+                opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.35s ease,
+                box-shadow 0.4s ease;
+        }
+
+        .podium-card.is-revealed {
+            opacity: var(--zone-opacity);
+            --reveal-y: 0px;
+            --reveal-scale: 1;
+        }
+
+        .podium-card.zone-center {
+            border-color: rgba(243, 223, 153, 0.52);
+            box-shadow:
+                0 28px 66px rgba(0, 0, 0, 0.78),
+                0 0 32px rgba(212, 175, 55, 0.14),
+                inset 0 1px 0 rgba(243, 223, 153, 0.26);
+        }
+
+        .podium-card.zone-bottom {
+            --zone-opacity: 0.42;
+            --zone-scale: 0.96;
+            --zone-blur: 1.2px;
+        }
+
+        .podium-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                360px circle at var(--spot-x) var(--spot-y),
+                rgba(243, 223, 153, 0.2),
+                rgba(212, 175, 55, 0.06) 42%,
+                transparent 72%
+            );
+            opacity: var(--spot-opacity);
+            pointer-events: none;
+            z-index: 6;
+            transition: opacity 0.28s ease;
+        }
+
+        .podium-card::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            width: 85%;
+            height: 60%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(243, 223, 153, 0.22) 0%, rgba(212, 175, 55, 0.06) 45%, transparent 72%);
+            filter: blur(18px);
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.4s ease, transform 0.5s ease;
+        }
+
+        .podium-card:hover {
+            --reveal-y: -10px;
+            border-color: rgba(243, 223, 153, 0.68);
+            box-shadow:
+                0 34px 80px rgba(0, 0, 0, 0.85),
+                0 0 42px rgba(212, 175, 55, 0.18),
+                inset 0 1px 0 rgba(243, 223, 153, 0.35);
+        }
+
+        .podium-card:hover::before {
+            transform: translateX(-50%) scale(1.18);
+        }
+
+        .podium-stage {
+            position: relative;
+            z-index: 1;
+            margin: 10px 10px 0 10px;
+            aspect-ratio: 1 / 1.05;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            background: #060608;
+            border: 1px solid rgba(243, 223, 153, 0.22);
+            box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.65);
+        }
+
+        .podium-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+        }
+
+        .podium-card:hover .podium-stage img {
+            transform: scale(1.09);
+            filter: contrast(1.06) saturate(1.1);
+        }
+
+        .podium-dock {
+            position: relative;
+            z-index: 2;
+            margin: -14px 12px 12px 12px;
+            padding: 11px 12px 10px 12px;
+            border-radius: 1.15rem;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(12, 12, 16, 0.88) 100%);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(243, 223, 153, 0.28);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        .podium-brand-stamp {
+            position: absolute;
+            bottom: 22px;
+            left: 10px;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(10, 10, 13, 0.78) 0%, rgba(212, 175, 55, 0.18) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(243, 223, 153, 0.34);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+        }
+
+        .podium-category-stamp {
+            position: absolute;
+            bottom: 22px;
+            right: 10px;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(10, 10, 13, 0.82) 0%, rgba(212, 175, 55, 0.2) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(243, 223, 153, 0.36);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            color: #f3df99;
+            font-size: 10px;
+            font-weight: 700;
+            pointer-events: none;
+        }
+
+        .podium-brand-watermark {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', 'Cairo', serif;
+            font-size: clamp(2.1rem, 6vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: 0.42em;
+            color: rgba(243, 223, 153, 0.08);
+            text-shadow: 0 0 24px rgba(212, 175, 55, 0.08);
+            transform: rotate(-14deg);
+            pointer-events: none;
+            user-select: none;
+            transition: opacity 0.45s ease, transform 0.55s ease;
+        }
+
+        .podium-card:hover .podium-brand-watermark {
+            opacity: 0.75;
+            transform: rotate(-10deg) scale(1.05);
+        }
+
+        .watch-card-img {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover .watch-card-img {
+            transform: scale(1.06);
+        }
+
         .gold-text {
             background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 52%, var(--gold-dark) 100%);
             -webkit-background-clip: text;
@@ -138,21 +505,39 @@
         }
 
         .category-strip {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            padding-bottom: 2px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            overflow: visible;
+            padding: 8px 0 16px;
+            margin-inline: 0;
+            max-width: 100%;
+        }
+
+        /* Smooth hide/reveal for top categories & header bar while browsing watches */
+        .categories-dock-wrap {
+            transition:
+                opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            transform-origin: top center;
+            will-change: opacity, transform;
+        }
+        .categories-dock-wrap.is-dock-hidden {
+            opacity: 0;
+            transform: translate3d(0, -16px, 0) scale(0.98);
+            pointer-events: none;
         }
         .category-strip::-webkit-scrollbar { display: none; }
 
         .category-pill {
-            flex: 1 0 auto;
-            min-width: 148px;
-            padding: 11px 14px;
+            width: 100%;
+            min-width: 0;
+            padding: 11px 12px;
             border-radius: 18px;
             text-align: right;
+            overflow: hidden;
             transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
         }
         .category-pill:hover {
@@ -187,15 +572,268 @@
             transform: translateX(-50%) translateY(0);
             opacity: 1;
         }
+
+        .hero-showcase {
+            min-height: calc(100vh - 108px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-action-tile {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(16, 16, 20, 0.62) 100%);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero-action-tile:hover {
+            transform: translateY(-4px);
+            border-color: rgba(243, 223, 153, 0.68);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.52), 0 0 24px rgba(212, 175, 55, 0.14);
+        }
+
+        .view-panel {
+            animation: viewFadeSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes viewFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Intro Splash & Interactive View Transitions */
+        .intro-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(243, 223, 153, 0.16), transparent 56%),
+                linear-gradient(180deg, #050507 0%, #09090d 100%);
+            opacity: 1;
+            overflow: hidden;
+            cursor: pointer;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+        }
+        .intro-splash::before,
+        .intro-splash::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            background: linear-gradient(180deg, #050507 0%, #0a0a0e 100%);
+            z-index: 1;
+            transition: transform 0.92s cubic-bezier(0.77, 0, 0.175, 1);
+            pointer-events: none;
+        }
+        .intro-splash::before {
+            left: 0;
+            border-right: none;
+        }
+        .intro-splash::after {
+            right: 0;
+            border-left: none;
+        }
+        .intro-splash.is-leaving::before {
+            transform: translateX(-100%);
+        }
+        .intro-splash.is-leaving::after {
+            transform: translateX(100%);
+        }
+        .intro-splash.is-leaving {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .intro-arc-stage {
+            position: relative;
+            z-index: 3;
+            width: min(440px, 92vw);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 24px;
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+        }
+        .intro-arc-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+        }
+        .intro-arc-outer {
+            stroke-dasharray: 980;
+            stroke-dashoffset: 980;
+            animation: arcDrawOuter 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+            filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.32));
+        }
+        .intro-arc-inner {
+            stroke-dasharray: 640;
+            stroke-dashoffset: 640;
+            animation: arcDrawInner 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+            opacity: 0.72;
+        }
+        .intro-v-halo {
+            position: absolute;
+            top: 46%;
+            left: 50%;
+            width: 310px;
+            height: 310px;
+            border-radius: 999px;
+            transform: translate(-50%, -50%) scale(0.76);
+            background: radial-gradient(circle, rgba(243, 223, 153, 0.28) 0%, rgba(212, 175, 55, 0.08) 56%, transparent 76%);
+            filter: blur(38px);
+            opacity: 0;
+            animation: vCalmGlow 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+            pointer-events: none;
+        }
+        .intro-v-letter {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(6.6rem, 23vw, 11.8rem);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: 0.05em;
+            opacity: 0;
+            transform: translateY(20px) scale(0.93);
+            filter: drop-shadow(0 0 46px rgba(212, 175, 55, 0.48));
+            animation: vCalmDrop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .intro-v-rule {
+            width: 0;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(243, 223, 153, 0.95), transparent);
+            opacity: 0;
+            animation: vRuleExpand 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+        }
+        .intro-brand-sub {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(1.9rem, 7.6vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: 0.28em;
+            line-height: 1.05;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            text-shadow: 0 0 34px rgba(212, 175, 55, 0.42);
+            opacity: 0;
+            transform: translateY(14px);
+            animation: vSubCalm 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+        }
+        .intro-splash.is-leaving .intro-arc-stage {
+            transform: scale(1.1);
+            opacity: 0;
+        }
+        @keyframes arcDrawOuter {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes arcDrawInner {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes vCalmDrop {
+            0% { opacity: 0; transform: translateY(20px) scale(0.93); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes vCalmGlow {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.76); }
+            100% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.16); }
+        }
+        @keyframes vRuleExpand {
+            0% { width: 0; opacity: 0; }
+            100% { width: min(290px, 66vw); opacity: 0.95; }
+        }
+        @keyframes vSubCalm {
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 0.96; transform: translateY(0); }
+        }
+        .intro-splash.is-leaving .intro-arc-stage {
+            transform: scale(1.1);
+            opacity: 0;
+        }
+        .transition-veil {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            pointer-events: none;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(243, 223, 153, 0.14), transparent 50%),
+                rgba(6, 6, 8, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .transition-veil.is-active {
+            opacity: 1;
+        }
+        .grid-swap-out {
+            opacity: 0;
+            transform: translateY(12px) scale(0.985);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .grid-swap-in {
+            animation: gridSwapIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes gridSwapIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
     </style>
 </head>
 <body class="selection:bg-[#d4af37]/30 selection:text-[#f3df99]">
+    <!-- Intro Splash -->
+    <div id="introSplash" class="intro-splash" aria-hidden="true">
+        <div class="intro-arc-stage">
+            <svg class="intro-arc-svg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="velaroArcGold" x1="40" y1="60" x2="360" y2="340" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f3df99" stop-opacity="0.95" />
+                        <stop offset="50%" stop-color="#d4af37" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#8e6d13" stop-opacity="0.05" />
+                    </linearGradient>
+                </defs>
+                <path class="intro-arc-outer" d="M 52 205 A 148 148 0 1 1 348 195" stroke="url(#velaroArcGold)" stroke-width="1.4" stroke-linecap="round" />
+                <path class="intro-arc-inner" d="M 88 265 A 126 126 0 0 0 312 265" stroke="url(#velaroArcGold)" stroke-width="1.1" stroke-linecap="round" />
+            </svg>
+            <div class="intro-v-halo"></div>
+            <span class="font-brand intro-v-letter gold-text">V</span>
+            <div class="intro-v-rule"></div>
+            <span class="font-brand intro-brand-sub">VELARO</span>
+        </div>
+    </div>
+
+    <!-- Interactive Transition Veil -->
+    <div id="transitionVeil" class="transition-veil" aria-hidden="true">
+        <div class="px-5 py-2 rounded-full border border-[#f3df99]/35 bg-black/60 font-brand text-xs tracking-[0.35em] gold-text">
+            VELARO
+        </div>
+    </div>
+
     <div class="luxury-backdrop" aria-hidden="true"></div>
 
     <!-- Header -->
     <header id="mainHeader" class="liquid-glass-header rounded-3xl">
         <div class="px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 min-w-0">
-            <a href="#" id="brandLogoLink" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+            <a href="#" id="brandLogoLink" onclick="event.preventDefault(); showHomeView();" class="flex items-center gap-2 sm:gap-3 group shrink-0">
                 <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl border border-[#d4af37]/50 bg-black/35 flex items-center justify-center shadow-inner">
                     <span class="font-brand text-lg sm:text-xl font-bold gold-text">V</span>
                 </div>
@@ -206,6 +844,9 @@
             </a>
 
             <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <button type="button" onclick="replayIntroSplash()" class="px-2.5 py-2 rounded-2xl border border-[#d4af37]/30 bg-black/35 hover:border-[#f3df99] text-[11px] text-[#d6cbb2] hover:text-[#f3df99] transition whitespace-nowrap shrink-0">
+                    الدخولية
+                </button>
                 <button id="wishlistToggleBtn" type="button" onclick="toggleWishlistFilter()" class="relative px-2.5 sm:px-3.5 py-2 rounded-2xl border border-[#d4af37]/35 bg-black/35 hover:border-[#f3df99] text-[11px] sm:text-sm text-[#f3df99] transition flex items-center gap-1 shrink-0">
                     <span>المفضلة</span>
                     <span id="wishlistCountBadge" class="px-1.5 py-0.5 rounded-full bg-[#d4af37]/20 text-[10px] sm:text-[11px] font-bold">0</span>
@@ -217,70 +858,131 @@
         </div>
     </header>
 
-    <!-- Hero -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-8">
-        <div class="glass-panel rounded-[2rem] p-7 sm:p-12 text-center relative overflow-hidden">
-            <div id="promoBanner" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/35 bg-black/35 text-xs text-[#f3df99] mb-5">
-                <span class="w-2 h-2 rounded-full bg-[#d4af37]"></span>
-                <span id="promoBannerText">تشكيلة حصرية • توصيل سريع وضمان أصالة</span>
+    <!-- Home View (Landing Page Only) -->
+    <main id="homeView" class="view-panel">
+        <section class="hero-showcase max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-10">
+            <div class="glass-panel rounded-[2.25rem] p-6 sm:p-12 text-center relative overflow-hidden">
+                <div id="promoBanner" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/35 bg-black/35 text-xs text-[#f3df99] mb-5">
+                    <span class="w-2 h-2 rounded-full bg-[#d4af37]"></span>
+                    <span id="promoBannerText">تشكيلة حصرية • توصيل سريع وضمان أصالة</span>
+                </div>
+
+                <div class="font-brand text-xs sm:text-sm tracking-[0.42em] text-[#d4af37]/90 uppercase mb-3">VELARO BOUTIQUE</div>
+                <h1 class="text-3xl sm:text-6xl font-extrabold tracking-tight mb-4 leading-tight">
+                    حضور يفرض <span class="gold-text">هيبته</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-sm sm:text-base text-[#d6cbb2]/90 leading-relaxed mb-7">
+                    ساعات مختارة بعناية تجمع بين دقة الحركة، فخامة التفاصيل، وحضور يليق بكل مناسبة. اختر التشكيلة التي تناسب ذوقك للانتقال إلى صفحة الساعات.
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-2">
+                    <button type="button" onclick="goToCollection(null)" class="px-8 py-3.5 rounded-2xl gold-btn text-sm sm:text-base">
+                        دخول إلى تشكيلة الساعات
+                    </button>
+                    <button type="button" onclick="openWishlistView()" class="px-6 py-3.5 rounded-2xl border border-[#d4af37]/40 bg-black/40 hover:border-[#f3df99] text-sm text-[#f3df99] transition">
+                        المفضلة المحفوظة
+                    </button>
+                </div>
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
-                حضور يفرض <span class="gold-text">هيبته</span>
-            </h1>
-            <p class="max-w-2xl mx-auto text-sm sm:text-base text-[#d6cbb2]/90 leading-relaxed">
-                ساعات مختارة بعناية تجمع بين دقة الحركة، فخامة التفاصيل، وحضور يليق بكل مناسبة.
-            </p>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Categories -->
-    <section id="categoriesSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-2">
-        <div class="category-strip sm:grid sm:grid-cols-3 sm:gap-3">
-            <button type="button" data-category="classic" onclick="selectCategory('classic')" class="category-card category-pill glass-card flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-[10px] font-brand text-[#d4af37]/90">01</span>
-                        <h2 class="text-sm font-bold text-[#f5f3ee] truncate">كلاسيكي فاخر</h2>
-                    </div>
-                    <p class="hidden sm:block text-[11px] text-[#b9b2a3] truncate mt-0.5">تصاميم خالدة للمناسبات الرسمية</p>
+    <!-- Dedicated Wishlist View (Saved Watches Page) -->
+    <main id="wishlistView" class="hidden view-panel pt-24 sm:pt-28 pb-20">
+        <section class="cinema-stage-glow max-w-6xl mx-auto px-4 sm:px-6 py-4">
+            <div class="glass-panel rounded-[2rem] p-5 sm:p-8 mb-7 flex flex-wrap items-center justify-between gap-4">
+                <div class="text-right">
+                    <div class="font-brand text-[11px] tracking-[0.32em] text-[#d4af37] uppercase mb-1">VELARO VAULT</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold gold-text">صفحة المفضلة</h2>
+                    <p id="wishlistPageSubtitle" class="text-xs sm:text-sm text-[#d6cbb2] mt-1">الساعات التي حفظتها للرجوع إليها أو طلبها مباشرة</p>
                 </div>
-                <span class="text-[11px] px-2 py-0.5 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/35 shrink-0" id="count-classic">0</span>
-            </button>
-
-            <button type="button" data-category="skeleton" onclick="selectCategory('skeleton')" class="category-card category-pill glass-card flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-[10px] font-brand text-[#d4af37]/90">02</span>
-                        <h2 class="text-sm font-bold text-[#f5f3ee] truncate">هيكلي وجريء</h2>
-                    </div>
-                    <p class="hidden sm:block text-[11px] text-[#b9b2a3] truncate mt-0.5">تفاصيل ميكانيكية وحضور عصري</p>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="goToCollection(null)" class="px-4 py-2.5 rounded-2xl border border-[#d4af37]/40 bg-black/45 hover:border-[#f3df99] text-xs sm:text-sm text-[#f3df99] transition">
+                        تصفح الساعات
+                    </button>
+                    <button type="button" onclick="showHomeView()" class="px-4 py-2.5 rounded-2xl gold-btn text-xs sm:text-sm">
+                        → الرئيسية
+                    </button>
                 </div>
-                <span class="text-[11px] px-2 py-0.5 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/35 shrink-0" id="count-skeleton">0</span>
-            </button>
+            </div>
 
-            <button type="button" data-category="limited" onclick="selectCategory('limited')" class="category-card category-pill glass-card flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-[10px] font-brand text-[#d4af37]/90">03</span>
-                        <h2 class="text-sm font-bold text-[#f5f3ee] truncate">إصدار محدود</h2>
+            <div id="wishlistGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+
+            <div id="wishlistEmptyState" class="hidden glass-panel rounded-[2rem] p-10 sm:p-14 text-center max-w-xl mx-auto">
+                <div class="w-16 h-16 rounded-full border border-[#d4af37]/40 bg-black/45 flex items-center justify-center text-2xl text-[#f3df99] mx-auto mb-4">♡</div>
+                <h3 class="text-xl sm:text-2xl font-bold text-[#f5f3ee] mb-2">المفضلة فارغة حالياً</h3>
+                <p class="text-xs sm:text-sm text-[#c7c0b2] mb-6 leading-relaxed">اضغط على أيقونة القلب في أي ساعة لحفظها هنا والعودة إليها في أي وقت.</p>
+                <button type="button" onclick="goToCollection(null)" class="px-7 py-3 rounded-2xl gold-btn text-sm">
+                    استكشاف الساعات
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Catalog View (Watches Page) -->
+    <main id="catalogView" class="hidden view-panel pt-24 sm:pt-28 pb-20">
+        <!-- Categories & Navigation Bar -->
+        <section id="categoriesSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-2">
+            <div id="categoriesDockWrap" class="categories-dock-wrap mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <button type="button" onclick="showHomeView()" class="px-4 py-2.5 rounded-2xl border border-[#d4af37]/40 bg-black/45 hover:border-[#f3df99] text-xs sm:text-sm text-[#f3df99] transition flex items-center gap-2">
+                        <span>→</span>
+                        <span>العودة للواجهة الرئيسية</span>
+                    </button>
+                    <div class="text-right">
+                        <h2 id="catalogViewTitle" class="text-xl sm:text-2xl font-extrabold gold-text">كل الساعات</h2>
+                        <p id="catalogViewSubtitle" class="text-[11px] text-[#b9b2a3]">اختر القسم أو اضغط على أي ساعة للتفاصيل والطلب</p>
                     </div>
-                    <p class="hidden sm:block text-[11px] text-[#b9b2a3] truncate mt-0.5">قطع نادرة لهواة التميز</p>
                 </div>
-                <span class="text-[11px] px-2 py-0.5 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/35 shrink-0" id="count-limited">0</span>
-            </button>
-        </div>
-    </section>
+                <div class="category-strip cinema-stage-glow">
+                    <button type="button" data-category="classic" onclick="selectCategory('classic')" class="category-card category-pill glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3">
+                        <div class="min-w-0 w-full">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[9px] sm:text-[10px] font-brand text-[#d4af37]/90">01</span>
+                                <span class="text-[10px] sm:hidden min-w-[22px] text-center px-1.5 py-0.5 rounded-full border border-[#f3df99]/60 text-[#f3df99] bg-black/75 font-bold shrink-0 z-10" id="count-classic">0</span>
+                            </div>
+                            <h3 class="text-[11px] sm:text-sm font-bold text-[#f5f3ee] leading-tight mt-0.5 truncate">كلاسيكي فاخر</h3>
+                            <p class="hidden sm:block text-[11px] text-[#b9b2a3] mt-0.5">تصاميم خالدة للمناسبات الرسمية</p>
+                        </div>
+                        <span class="hidden sm:inline-flex items-center justify-center min-w-[26px] text-[11px] px-2 py-0.5 rounded-full border border-[#d4af37]/45 text-[#f3df99] bg-black/55 font-bold shrink-0" id="count-classic-sm">0</span>
+                    </button>
 
-    <!-- Collection -->
-    <section id="collectionSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-20">
-        <div class="flex flex-wrap items-center justify-end gap-2 mb-6">
-            <button id="showAllBtn" onclick="resetFilters()" class="hidden px-4 py-2 rounded-2xl border border-[#d4af37]/40 bg-black/40 hover:border-[#f3df99] text-xs sm:text-sm text-[#f3df99] transition">
-                إظهار الكل
-            </button>
-        </div>
+                    <button type="button" data-category="skeleton" onclick="selectCategory('skeleton')" class="category-card category-pill glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3">
+                        <div class="min-w-0 w-full">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[9px] sm:text-[10px] font-brand text-[#d4af37]/90">02</span>
+                                <span class="text-[10px] sm:hidden min-w-[22px] text-center px-1.5 py-0.5 rounded-full border border-[#f3df99]/60 text-[#f3df99] bg-black/75 font-bold shrink-0 z-10" id="count-skeleton">0</span>
+                            </div>
+                            <h3 class="text-[11px] sm:text-sm font-bold text-[#f5f3ee] leading-tight mt-0.5 truncate">هيكلي وجريء</h3>
+                            <p class="hidden sm:block text-[11px] text-[#b9b2a3] mt-0.5">تفاصيل ميكانيكية وحضور عصري</p>
+                        </div>
+                        <span class="hidden sm:inline-flex items-center justify-center min-w-[26px] text-[11px] px-2 py-0.5 rounded-full border border-[#d4af37]/45 text-[#f3df99] bg-black/55 font-bold shrink-0" id="count-skeleton-sm">0</span>
+                    </button>
 
-        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
+                    <button type="button" data-category="limited" onclick="selectCategory('limited')" class="category-card category-pill glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3">
+                        <div class="min-w-0 w-full">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[9px] sm:text-[10px] font-brand text-[#d4af37]/90">03</span>
+                                <span class="text-[10px] sm:hidden min-w-[22px] text-center px-1.5 py-0.5 rounded-full border border-[#f3df99]/60 text-[#f3df99] bg-black/75 font-bold shrink-0 z-10" id="count-limited">0</span>
+                            </div>
+                            <h3 class="text-[11px] sm:text-sm font-bold text-[#f5f3ee] leading-tight mt-0.5 truncate">إصدار محدود</h3>
+                            <p class="hidden sm:block text-[11px] text-[#b9b2a3] mt-0.5">قطع نادرة لهواة التميز</p>
+                        </div>
+                        <span class="hidden sm:inline-flex items-center justify-center min-w-[26px] text-[11px] px-2 py-0.5 rounded-full border border-[#d4af37]/45 text-[#f3df99] bg-black/55 font-bold shrink-0" id="count-limited-sm">0</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collection -->
+        <section id="collectionSection" class="cinema-stage-glow max-w-6xl mx-auto px-4 sm:px-6 py-6">
+            <div class="flex flex-wrap items-center justify-end gap-2 mb-6">
+                <button id="showAllBtn" onclick="resetFilters()" class="hidden px-4 py-2 rounded-2xl border border-[#d4af37]/40 bg-black/40 hover:border-[#f3df99] text-xs sm:text-sm text-[#f3df99] transition">
+                    إظهار الكل
+                </button>
+            </div>
+
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+        </section>
+    </main>
 
     <!-- Order Modal -->
     <div id="orderModal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-4" onclick="if(event.target===this) closeOrderModal()">
@@ -856,7 +1558,9 @@
             ['classic', 'skeleton', 'limited'].forEach((cat) => {
                 const count = products.filter((p) => p.category === cat).length;
                 const el = document.getElementById(`count-${cat}`);
+                const elSm = document.getElementById(`count-${cat}-sm`);
                 if (el) el.textContent = `${count}`;
+                if (elSm) elSm.textContent = `${count}`;
             });
         }
 
@@ -866,23 +1570,139 @@
             document.querySelectorAll('.category-card').forEach((card) => {
                 card.classList.toggle('active', card.dataset.category === activeCategory);
             });
+            updateCatalogHeader();
+            transitionProductsRender();
+        }
+
+        function updateCatalogHeader() {
+            const titleEl = document.getElementById('catalogViewTitle');
+            const subEl = document.getElementById('catalogViewSubtitle');
+            if (!titleEl || !subEl) return;
+            if (onlyWishlist) {
+                titleEl.textContent = 'المفضلة المحفوظة';
+                subEl.textContent = 'الساعات التي قمت بحفظها للرجوع إليها بسهولة';
+            } else if (activeCategory && CATEGORY_LABELS[activeCategory]) {
+                titleEl.textContent = CATEGORY_LABELS[activeCategory];
+                subEl.textContent = 'عرض حصري لقطع هذا القسم';
+            } else {
+                titleEl.textContent = 'كل الساعات';
+                subEl.textContent = 'اختر القسم أو اضغط على أي ساعة للتفاصيل والطلب';
+            }
+        }
+
+        function showHomeView() {
+            runViewTransition(() => {
+                const home = document.getElementById('homeView');
+                const catalog = document.getElementById('catalogView');
+                const wishlistPage = document.getElementById('wishlistView');
+                if (home && catalog) {
+                    catalog.classList.add('hidden');
+                    if (wishlistPage) wishlistPage.classList.add('hidden');
+                    home.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        }
+
+        function showCatalogView() {
+            runViewTransition(() => {
+                const home = document.getElementById('homeView');
+                const catalog = document.getElementById('catalogView');
+                const wishlistPage = document.getElementById('wishlistView');
+                if (home && catalog) {
+                    home.classList.add('hidden');
+                    if (wishlistPage) wishlistPage.classList.add('hidden');
+                    catalog.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        }
+
+        function showWishlistPageView() {
+            runViewTransition(() => {
+                const home = document.getElementById('homeView');
+                const catalog = document.getElementById('catalogView');
+                const wishlistPage = document.getElementById('wishlistView');
+                if (wishlistPage) {
+                    if (home) home.classList.add('hidden');
+                    if (catalog) catalog.classList.add('hidden');
+                    wishlistPage.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        }
+
+        function goToCollection(category = null) {
+            onlyWishlist = false;
+            activeCategory = category;
+            document.querySelectorAll('.category-card').forEach((card) => {
+                card.classList.toggle('active', category !== null && card.dataset.category === category);
+            });
+            updateCatalogHeader();
             renderProducts();
+            showCatalogView();
+        }
+
+        function openWishlistView() {
+            onlyWishlist = true;
+            activeCategory = null;
+            document.querySelectorAll('.category-card').forEach((card) => card.classList.remove('active'));
+            renderWishlistPage();
+            showWishlistPageView();
         }
 
         function toggleWishlistFilter() {
-            onlyWishlist = !onlyWishlist;
-            if (onlyWishlist) {
-                activeCategory = null;
-                document.querySelectorAll('.category-card').forEach((card) => card.classList.remove('active'));
+            const wishlistPage = document.getElementById('wishlistView');
+            const isAlreadyOnWishlist = wishlistPage && !wishlistPage.classList.contains('hidden');
+            if (isAlreadyOnWishlist) {
+                goToCollection(null);
+            } else {
+                openWishlistView();
             }
-            renderProducts();
         }
 
         function resetFilters() {
             activeCategory = null;
             onlyWishlist = false;
             document.querySelectorAll('.category-card').forEach((card) => card.classList.remove('active'));
-            renderProducts();
+            updateCatalogHeader();
+            transitionProductsRender();
+        }
+
+        let isViewTransitioning = false;
+        function runViewTransition(swapCallback) {
+            const veil = document.getElementById('transitionVeil');
+            if (!veil || isViewTransitioning) {
+                swapCallback();
+                return;
+            }
+            isViewTransitioning = true;
+            veil.classList.add('is-active');
+            setTimeout(() => {
+                swapCallback();
+                requestAnimationFrame(() => {
+                    veil.classList.remove('is-active');
+                    setTimeout(() => {
+                        isViewTransitioning = false;
+                    }, 260);
+                });
+            }, 190);
+        }
+
+        function transitionProductsRender() {
+            const grid = document.getElementById('productsGrid');
+            if (!grid) {
+                renderProducts();
+                return;
+            }
+            grid.classList.remove('grid-swap-in');
+            grid.classList.add('grid-swap-out');
+            setTimeout(() => {
+                renderProducts();
+                grid.classList.remove('grid-swap-out');
+                void grid.offsetWidth;
+                grid.classList.add('grid-swap-in');
+            }, 160);
         }
 
         function toggleWishlist(productId) {
@@ -891,8 +1711,77 @@
             wishlist = exists ? wishlist.filter((id) => id !== productId) : [...wishlist, productId];
             saveWishlist();
             renderProducts();
+            renderWishlistPage();
             syncModalWishlistButton();
             showToast(exists ? 'تمت الإزالة من المفضلة' : 'تمت الإضافة إلى المفضلة');
+        }
+
+        function renderWishlistPage() {
+            updateWishlistBadge();
+            const grid = document.getElementById('wishlistGrid');
+            const emptyState = document.getElementById('wishlistEmptyState');
+            const subtitle = document.getElementById('wishlistPageSubtitle');
+            if (!grid || !emptyState) return;
+
+            const savedProducts = products.filter((p) => wishlist.includes(p.id));
+            if (subtitle) {
+                subtitle.textContent = savedProducts.length
+                    ? `لديك ${savedProducts.length} ساعة محفوظة في قائمتك الخاصة`
+                    : 'الساعات التي حفظتها للرجوع إليها أو طلبها مباشرة';
+            }
+
+            if (!savedProducts.length) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = savedProducts.map((p, idx) => {
+                const img = (p.images && p.images[0]) || DEFAULT_PRODUCTS[0].images[0];
+                const categoryLabel = escapeHtml(CATEGORY_LABELS[p.category] || 'فاخرة');
+                const staggerDelay = Math.min(idx * 75, 300);
+                return `
+                    <article class="podium-card is-revealed group cursor-pointer" style="transition-delay: ${staggerDelay}ms;" onclick="openOrderModal('${escapeAttr(p.id)}')">
+                        <div class="podium-stage">
+                            <img src="${escapeAttr(img)}" alt="${escapeAttr(p.name)}">
+                            <div class="podium-brand-watermark" aria-hidden="true">VELARO</div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30 pointer-events-none"></div>
+                            <div class="absolute top-3.5 left-3.5 z-10 flex items-center justify-end">
+                                <button type="button" onclick="event.stopPropagation(); toggleWishlist('${escapeAttr(p.id)}')" aria-label="إزالة من المفضلة" class="px-3 h-9 rounded-full bg-black/65 backdrop-blur-md border border-[#f3df99]/50 text-[#f3df99] hover:bg-red-950/70 hover:border-red-400 transition flex items-center gap-1.5 text-xs font-bold">
+                                    <span>♥</span>
+                                    <span>إزالة</span>
+                                </button>
+                            </div>
+                            <div class="podium-brand-stamp" aria-hidden="true">
+                                <span class="font-brand text-[10px] font-bold text-[#f3df99]">V</span>
+                                <span class="font-brand text-[9px] tracking-[0.24em] text-[#f5f3ee]/90">VELARO</span>
+                            </div>
+                            <div class="podium-category-stamp" aria-hidden="true">
+                                ${categoryLabel}
+                            </div>
+                        </div>
+
+                        <div class="podium-dock flex flex-col gap-3">
+                            <div class="space-y-1.5">
+                                <h4 class="text-base sm:text-xl font-extrabold text-[#f5f3ee] tracking-wide leading-snug text-center">${escapeHtml(p.name)}</h4>
+                                <p class="text-xs sm:text-sm text-[#d6cbb2] leading-relaxed text-right">${escapeHtml(p.description || '')}</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 items-center gap-2.5 pt-2.5 border-t border-[#d4af37]/20">
+                                <div class="text-right min-w-0">
+                                    <div class="text-[11px] sm:text-xs text-[#a8a296]">السعر</div>
+                                    <div class="font-extrabold gold-text text-sm sm:text-lg leading-tight whitespace-nowrap truncate">${formatPrice(p.price)}</div>
+                                </div>
+                                <button type="button" onclick="event.stopPropagation(); openOrderModal('${escapeAttr(p.id)}')" class="w-full py-3 sm:py-3.5 px-4 rounded-2xl gold-btn text-sm sm:text-base shadow-md text-center">
+                                    اطلب الآن
+                                </button>
+                            </div>
+                        </div>
+                    </article>`;
+            }).join('');
+
+            grid.querySelectorAll('.podium-card').forEach((card) => bindCardTilt(card));
         }
 
         function syncModalWishlistButton() {
@@ -905,6 +1794,9 @@
         function renderProducts() {
             updateCategoryCounts();
             updateWishlistBadge();
+
+            const grid = document.getElementById('productsGrid');
+            if (!grid) return;
 
             let filtered = [...products];
             const showAllBtn = document.getElementById('showAllBtn');
@@ -919,80 +1811,166 @@
                 showAllBtn.classList.add('hidden');
             }
 
-            const grid = document.getElementById('productsGrid');
-
-            if (!filtered.length) {
-                grid.innerHTML = `
-                    <div class="col-span-full glass-panel rounded-3xl p-10 text-center text-sm text-[#c7c0b2]">
-                        ${onlyWishlist ? 'قائمة المفضلة فارغة حالياً.' : 'لا توجد ساعات في هذا القسم حالياً.'}
-                    </div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map((p) => {
+            grid.innerHTML = filtered.map((p, idx) => {
                 const img = (p.images && p.images[0]) || DEFAULT_PRODUCTS[0].images[0];
                 const isSaved = wishlist.includes(p.id);
+                const categoryLabel = escapeHtml(CATEGORY_LABELS[p.category] || 'فاخرة');
+                const serialNum = String(idx + 1).padStart(2, '0');
                 return `
-                    <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
-                        <div class="relative aspect-[4/3] bg-black/40 overflow-hidden cursor-pointer" onclick="openOrderModal('${escapeAttr(p.id)}')">
-                            <img src="${escapeAttr(img)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover">
-                            <button type="button" onclick="event.stopPropagation(); toggleWishlist('${escapeAttr(p.id)}')" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-black/55 border border-[#d4af37]/40 text-[#f3df99] flex items-center justify-center text-sm">
-                                ${isSaved ? '♥' : '♡'}
-                            </button>
-                        </div>
-                        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-                            <div>
-                                <div class="text-[11px] text-[#f3df99]/80 mb-1">${escapeHtml(CATEGORY_LABELS[p.category] || '')}</div>
-                                <h4 class="text-lg font-bold text-[#f5f3ee]">${escapeHtml(p.name)}</h4>
-                                <p class="text-xs text-[#c7c0b2] mt-1 line-clamp-2">${escapeHtml(p.description || '')}</p>
-                                <div class="text-[11px] text-[#d4af37]/90 mt-2">ضمان أصالة • توصيل سريع</div>
+                    <article class="podium-card is-revealed group cursor-pointer" onclick="openOrderModal('${escapeAttr(p.id)}')">
+                        <div class="podium-stage">
+                            <img src="${escapeAttr(img)}" alt="${escapeAttr(p.name)}">
+                            <div class="podium-brand-watermark" aria-hidden="true">VELARO</div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30 pointer-events-none"></div>
+                            <div class="absolute top-3.5 left-3.5 z-10 flex items-center justify-end">
+                                <button type="button" onclick="event.stopPropagation(); toggleWishlist('${escapeAttr(p.id)}')" aria-label="حفظ في المفضلة" class="w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-[#d4af37]/35 text-[#f3df99] hover:border-[#f3df99] hover:bg-black/80 transition flex items-center justify-center text-sm">
+                                    ${isSaved ? '♥' : '♡'}
+                                </button>
                             </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-[#d4af37]/15">
-                                <span class="font-extrabold gold-text text-base">${formatPrice(p.price)}</span>
-                                <button type="button" onclick="openOrderModal('${escapeAttr(p.id)}')" class="px-4 py-2 rounded-xl gold-btn text-xs">طلب الآن</button>
+                            <div class="podium-brand-stamp" aria-hidden="true">
+                                <span class="font-brand text-[10px] font-bold text-[#f3df99]">V</span>
+                                <span class="font-brand text-[9px] tracking-[0.24em] text-[#f5f3ee]/90">VELARO</span>
+                            </div>
+                            <div class="podium-category-stamp" aria-hidden="true">
+                                ${categoryLabel}
+                            </div>
+                        </div>
+
+                        <div class="podium-dock flex flex-col gap-3">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-center gap-2">
+                                    <h4 class="text-base sm:text-xl font-extrabold text-[#f5f3ee] tracking-wide leading-snug text-center">${escapeHtml(p.name)}</h4>
+                                </div>
+                                <p class="text-xs sm:text-sm text-[#d6cbb2] leading-relaxed text-right">${escapeHtml(p.description || '')}</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 items-center gap-2.5 pt-2.5 border-t border-[#d4af37]/20">
+                                <div class="text-right min-w-0">
+                                    <div class="text-[11px] sm:text-xs text-[#a8a296]">السعر</div>
+                                    <div class="font-extrabold gold-text text-sm sm:text-lg leading-tight whitespace-nowrap truncate">${formatPrice(p.price)}</div>
+                                </div>
+                                <button type="button" onclick="event.stopPropagation(); openOrderModal('${escapeAttr(p.id)}')" class="w-full py-3 sm:py-3.5 px-4 rounded-2xl gold-btn text-sm sm:text-base shadow-md text-center">
+                                    اطلب الآن
+                                </button>
                             </div>
                         </div>
                     </article>`;
             }).join('');
+
+            observeWatchCardsReveal();
         }
 
-        function setModalImage(src, altText = '') {
-            const mainImg = document.getElementById('modalMainImage');
-            if (!mainImg) return;
-            mainImg.src = src || DEFAULT_PRODUCTS[0].images[0];
-            mainImg.alt = altText;
+        let watchRevealObserver = null;
+        function observeWatchCardsReveal() {
+            const cards = Array.from(document.querySelectorAll('#productsGrid .podium-card'));
+            if (!cards.length) return;
+
+            if (watchRevealObserver) {
+                watchRevealObserver.disconnect();
+                watchRevealObserver = null;
+            }
+
+            cards.forEach((card) => {
+                card.classList.add('is-revealed');
+                bindCardTilt(card);
+            });
+            updateScrollParallaxCards();
+        }
+
+        let scrollCardsRaf = null;
+        function updateScrollParallaxCards() {
+            scrollCardsRaf = null;
+            const catalog = document.getElementById('catalogView');
+            if (!catalog || catalog.classList.contains('hidden')) return;
+
+            const viewportH = window.innerHeight || 800;
+            const cards = document.querySelectorAll('#productsGrid .podium-card.is-revealed');
+            cards.forEach((card) => {
+                const rect = card.getBoundingClientRect();
+                const centerY = rect.top + rect.height * 0.5;
+                const distFromCenter = Math.abs(centerY - viewportH * 0.5) / (viewportH * 0.5);
+                const clampedDist = Math.max(0, Math.min(1.2, distFromCenter));
+
+                const lift = Math.max(-18, Math.min(18, ((viewportH * 0.5 - centerY) / viewportH) * 28));
+                const scale = (1.02 - clampedDist * 0.055).toFixed(3);
+                const opacity = (1 - Math.max(0, clampedDist - 0.35) * 0.62).toFixed(3);
+
+                card.style.setProperty('--scroll-lift', `${lift.toFixed(1)}px`);
+                card.style.setProperty('--zone-scale', scale);
+                card.style.setProperty('--zone-opacity', opacity);
+
+                const isCentered = clampedDist < 0.38;
+                if (card.classList.contains('zone-center') !== isCentered) {
+                    card.classList.toggle('zone-center', isCentered);
+                }
+            });
+        }
+
+        function bindCardTilt(card) {
+            if (card.dataset.tiltBound === '1') return;
+            card.dataset.tiltBound = '1';
+
+            card.addEventListener('pointermove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+                card.style.setProperty('--spot-x', `${(relX * 100).toFixed(1)}%`);
+                card.style.setProperty('--spot-y', `${(relY * 100).toFixed(1)}%`);
+                card.style.setProperty('--spot-opacity', '1');
+
+                if (e.pointerType === 'touch') {
+                    card.style.setProperty('--reveal-y', '-5px');
+                    return;
+                }
+                const px = relX - 0.5;
+                const py = relY - 0.5;
+                card.style.setProperty('--tilt-y', `${(px * 8.5).toFixed(2)}deg`);
+                card.style.setProperty('--tilt-x', `${(-py * 8.5).toFixed(2)}deg`);
+            });
+
+            const resetTilt = () => {
+                card.style.setProperty('--tilt-x', '0deg');
+                card.style.setProperty('--tilt-y', '0deg');
+                card.style.setProperty('--spot-opacity', '0');
+                card.style.setProperty('--reveal-y', '0px');
+            };
+
+            card.addEventListener('pointerleave', resetTilt);
+            card.addEventListener('pointercancel', resetTilt);
         }
 
         function openOrderModal(productId) {
-            const product = products.find((p) => p.id === productId);
-            if (!product) return;
+            const p = products.find((item) => item.id === productId);
+            if (!p) return;
+            currentOrderProductId = p.id;
 
-            currentOrderProductId = product.id;
-            const imgs = (product.images && product.images.length) ? product.images : [DEFAULT_PRODUCTS[0].images[0]];
-
-            document.getElementById('modalCategoryBadge').textContent = CATEGORY_LABELS[product.category] || 'ساعة فاخرة';
-            document.getElementById('modalTitle').textContent = product.name;
-            document.getElementById('modalPrice').textContent = formatPrice(product.price);
-            document.getElementById('modalDescription').textContent = product.description || '';
-
-            setModalImage(imgs[0], product.name);
+            const imgs = (p.images && p.images.length) ? p.images : [DEFAULT_PRODUCTS[0].images[0]];
+            const mainImg = document.getElementById('modalMainImage');
+            mainImg.src = imgs[0];
+            mainImg.alt = p.name;
 
             const thumbs = document.getElementById('modalThumbnails');
-            thumbs.innerHTML = imgs.map((src, idx) => `
-                <button type="button" onclick="setModalImage('${escapeAttr(src)}', '${escapeAttr(product.name)}')" class="w-16 h-16 rounded-xl overflow-hidden border ${idx === 0 ? 'border-[#f3df99]' : 'border-[#d4af37]/25'} shrink-0 bg-black/40">
+            thumbs.innerHTML = imgs.map((src, i) => `
+                <button type="button" onclick="setModalMainImage('${escapeAttr(src)}')" class="w-16 h-16 rounded-xl overflow-hidden border ${i === 0 ? 'border-[#f3df99]' : 'border-[#d4af37]/25'} shrink-0">
                     <img src="${escapeAttr(src)}" alt="" class="w-full h-full object-cover">
                 </button>
             `).join('');
 
-            const fallbackBox = document.getElementById('orderFallbackBox');
-            if (fallbackBox) fallbackBox.classList.add('hidden');
-
+            document.getElementById('modalCategoryBadge').textContent = CATEGORY_LABELS[p.category] || 'فاخرة';
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalPrice').textContent = formatPrice(p.price);
+            document.getElementById('modalDescription').textContent = p.description || '';
+            document.getElementById('orderFallbackBox').classList.add('hidden');
             syncModalWishlistButton();
 
             const modal = document.getElementById('orderModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            setHeaderVisibility(false);
+        }
+
+        function setModalMainImage(src) {
+            const mainImg = document.getElementById('modalMainImage');
+            if (mainImg) mainImg.src = src;
         }
 
         function closeOrderModal() {
@@ -1000,112 +1978,81 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             currentOrderProductId = null;
-            setHeaderVisibility(true);
-        }
-
-        async function shareCurrentProduct() {
-            const product = products.find((p) => p.id === currentOrderProductId);
-            if (!product) return;
-
-            const shareText = `${product.name} - ${formatPrice(product.price)}\n${window.location.href}`;
-            if (navigator.share) {
-                try {
-                    await navigator.share({ title: product.name, text: shareText, url: window.location.href });
-                    return;
-                } catch {}
-            }
-            copyTextFallback(shareText);
-            showToast('تم نسخ رابط الساعة');
         }
 
         function buildOrderMessage() {
-            const product = products.find((p) => p.id === currentOrderProductId);
-            if (!product) return '';
-
+            const p = products.find((item) => item.id === currentOrderProductId);
             const name = document.getElementById('customerName').value.trim();
             const phone = document.getElementById('customerPhone').value.trim();
             const city = document.getElementById('customerCity').value.trim();
             const notes = document.getElementById('customerNotes').value.trim();
-
             return [
                 'طلب جديد من متجر VELARO:',
-                `الساعة: ${product.name}`,
-                `السعر: ${Number(product.price).toLocaleString('ar-IQ')} ${settings.currency}`,
-                name ? `الاسم: ${name}` : '',
-                phone ? `الهاتف: ${phone}` : '',
-                city ? `العنوان: ${city}` : '',
+                `الساعة: ${p ? p.name : ''}`,
+                `السعر: ${p ? formatPrice(p.price) : ''}`,
+                `الاسم: ${name}`,
+                `الهاتف: ${phone}`,
+                `العنوان: ${city}`,
                 notes ? `ملاحظات: ${notes}` : ''
             ].filter(Boolean).join('\n');
         }
 
-        function copyTextFallback(text) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            temp.setAttribute('readonly', '');
-            temp.style.position = 'fixed';
-            temp.style.opacity = '0';
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-        }
-
-        function copyOrderSummary() {
-            const msg = buildOrderMessage();
-            if (!msg) return;
-            copyTextFallback(msg);
-            showToast('تم نسخ تفاصيل الطلب');
+        let lastOrderUrl = '';
+        function submitOrder(e) {
+            e.preventDefault();
+            const phoneDigits = (settings.whatsapp || DEFAULT_SETTINGS.whatsapp).replace(/\D/g, '');
+            const text = encodeURIComponent(buildOrderMessage());
+            lastOrderUrl = `https://wa.me/${phoneDigits}?text=${text}`;
+            document.getElementById('orderFallbackBox').classList.remove('hidden');
+            window.open(lastOrderUrl, '_blank', 'noopener,noreferrer');
         }
 
         function openWhatsappDirect() {
-            const msg = buildOrderMessage();
-            if (!msg) return;
-            const waPhone = (settings.whatsapp || DEFAULT_SETTINGS.whatsapp).replace(/\D/g, '');
-            window.location.href = `whatsapp://send?phone=${waPhone}&text=${encodeURIComponent(msg)}`;
-        }
-
-        function submitOrder(e) {
-            e.preventDefault();
-            const msg = buildOrderMessage();
-            if (!msg) return;
-
-            const waPhone = (settings.whatsapp || DEFAULT_SETTINGS.whatsapp).replace(/\D/g, '');
-            const encodedMsg = encodeURIComponent(msg);
-            const apiUrl = `https://api.whatsapp.com/send?phone=${waPhone}&text=${encodedMsg}`;
-
-            const fallbackBox = document.getElementById('orderFallbackBox');
-            if (fallbackBox) fallbackBox.classList.remove('hidden');
-
-            const isInAppBrowser = /Instagram|FBAN|FBAV|TikTok|Line|Snapchat/i.test(navigator.userAgent || '');
-            if (isInAppBrowser) {
-                window.location.href = `whatsapp://send?phone=${waPhone}&text=${encodedMsg}`;
-            } else {
-                const opened = window.open(apiUrl, '_blank', 'noopener,noreferrer');
-                if (!opened) {
-                    window.location.href = apiUrl;
-                }
+            if (lastOrderUrl) {
+                window.open(lastOrderUrl, '_blank', 'noopener,noreferrer');
             }
-            showToast('تم تجهيز طلبك لواتساب');
         }
 
-        function isAdminEntryAllowed() {
-            const params = new URLSearchParams(window.location.search);
-            return params.get('admin') === '1' || sessionStorage.getItem('velaro_admin_unlocked_v1') === '1' || sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1';
+        function copyOrderSummary() {
+            const summary = buildOrderMessage();
+            const ta = document.createElement('textarea');
+            ta.value = summary;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ تفاصيل الطلب');
+            } catch {
+                showToast('تعذر النسخ تلقائياً');
+            }
+            document.body.removeChild(ta);
         }
 
-        function unlockAdminEntry() {
-            sessionStorage.setItem('velaro_admin_unlocked_v1', '1');
-            const btn = document.getElementById('adminBtn');
-            if (btn) btn.classList.remove('hidden');
+        function shareCurrentProduct() {
+            const p = products.find((item) => item.id === currentOrderProductId);
+            if (!p) return;
+            const shareText = `${p.name} — ${formatPrice(p.price)} | VELARO`;
+            if (navigator.share) {
+                navigator.share({ title: p.name, text: shareText, url: window.location.href }).catch(() => {});
+            } else {
+                copyOrderSummary();
+            }
         }
 
         function openAdminModal() {
-            unlockAdminEntry();
             const modal = document.getElementById('adminModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            setHeaderVisibility(true);
-            syncAdminView();
+            const authed = sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1';
+            document.getElementById('adminLoginView').classList.toggle('hidden', authed);
+            document.getElementById('adminDashboardView').classList.toggle('hidden', !authed);
+            if (authed) {
+                applySettingsToUI();
+                renderAdminProducts();
+                updateLivePreview();
+            }
         }
 
         function closeAdminModal() {
@@ -1114,31 +2061,18 @@
             modal.classList.remove('flex');
         }
 
-        function syncAdminView() {
-            const isAuthed = sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1';
-            const adminBtn = document.getElementById('adminBtn');
-            if (adminBtn) {
-                adminBtn.classList.toggle('hidden', !isAdminEntryAllowed());
-            }
-            document.getElementById('adminLoginView').classList.toggle('hidden', isAuthed);
-            document.getElementById('adminDashboardView').classList.toggle('hidden', !isAuthed);
-            document.getElementById('adminBtnLabel').textContent = isAuthed ? 'لوحة المدير' : 'دخول المدير';
-            if (isAuthed) {
-                applySettingsToUI();
-                renderAdminProducts();
-                updateLivePreview();
-            }
-        }
-
         function handleAdminLogin(e) {
             e.preventDefault();
             const pass = document.getElementById('adminPassInput').value.trim();
-            const expectedPass = settings.adminPass || DEFAULT_SETTINGS.adminPass;
-            if (pass === expectedPass) {
+            const expected = settings.adminPass || DEFAULT_SETTINGS.adminPass;
+            if (pass === expected) {
                 sessionStorage.setItem(STORAGE_KEYS.adminAuth, '1');
-                document.getElementById('adminPassInput').value = '';
-                syncAdminView();
-                showToast('تم تسجيل الدخول');
+                document.getElementById('adminLoginView').classList.add('hidden');
+                document.getElementById('adminDashboardView').classList.remove('hidden');
+                applySettingsToUI();
+                renderAdminProducts();
+                updateLivePreview();
+                showToast('تم تسجيل الدخول إلى لوحة المدير');
             } else {
                 showToast('رمز الدخول غير صحيح');
             }
@@ -1146,120 +2080,110 @@
 
         function logoutAdmin() {
             sessionStorage.removeItem(STORAGE_KEYS.adminAuth);
-            syncAdminView();
+            document.getElementById('adminDashboardView').classList.add('hidden');
+            document.getElementById('adminLoginView').classList.remove('hidden');
+            document.getElementById('adminPassInput').value = '';
         }
 
-        function compressImageFile(file) {
-            return new Promise((resolve) => {
+        function handleImageUpload(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            files.forEach((file) => {
                 const reader = new FileReader();
-                reader.onload = (ev) => {
+                reader.onload = () => {
                     const img = new Image();
                     img.onload = () => {
-                        const maxDim = 640;
-                        let { width, height } = img;
-                        if (width > maxDim || height > maxDim) {
-                            if (width > height) {
-                                height = Math.round((height * maxDim) / width);
-                                width = maxDim;
-                            } else {
-                                width = Math.round((width * maxDim) / height);
-                                height = maxDim;
-                            }
-                        }
                         const canvas = document.createElement('canvas');
-                        canvas.width = width;
-                        canvas.height = height;
-                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', 0.65));
+                        const maxDim = 900;
+                        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        uploadedDraftImages.push(canvas.toDataURL('image/jpeg', 0.82));
+                        updateLivePreview();
                     };
-                    img.src = ev.target.result;
+                    img.src = reader.result;
                 };
                 reader.readAsDataURL(file);
             });
         }
 
-        async function handleImageUpload(e) {
-            const files = Array.from(e.target.files || []);
-            if (!files.length) return;
-            const compressed = await Promise.all(files.map(compressImageFile));
-            uploadedDraftImages = [...uploadedDraftImages, ...compressed];
-            updateLivePreview();
-            showToast(`تم تجهيز ${compressed.length} صورة`);
+        function updateLivePreview() {
+            const box = document.getElementById('livePreviewCard');
+            if (!box) return;
+            const name = document.getElementById('prodName').value.trim() || 'اسم الساعة';
+            const cat = document.getElementById('prodCategory').value || 'classic';
+            const price = document.getElementById('prodPrice').value || 0;
+            const url = document.getElementById('prodImageUrl').value.trim();
+            const img = uploadedDraftImages[0] || url || DEFAULT_PRODUCTS[0].images[0];
+            box.innerHTML = `
+                <div class="aspect-square bg-black/60 overflow-hidden">
+                    <img src="${escapeAttr(img)}" alt="${escapeAttr(name)}" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 text-right">
+                    <div class="text-[11px] text-[#d4af37]">${escapeHtml(CATEGORY_LABELS[cat] || '')}</div>
+                    <div class="text-sm font-bold text-[#f5f3ee] truncate">${escapeHtml(name)}</div>
+                    <div class="text-xs font-bold gold-text mt-0.5">${formatPrice(price)}</div>
+                </div>
+            `;
         }
 
-        function updateLivePreview() {
-            const name = document.getElementById('prodName').value.trim() || 'اسم الساعة';
-            const category = document.getElementById('prodCategory').value;
-            const price = document.getElementById('prodPrice').value || 0;
-            const extraUrl = document.getElementById('prodImageUrl').value.trim();
-            const desc = document.getElementById('prodDesc').value.trim() || 'وصف مختصر للساعة...';
-
-            const imgs = [...uploadedDraftImages];
-            if (extraUrl) imgs.unshift(extraUrl);
-            const cover = imgs[0] || DEFAULT_PRODUCTS[0].images[0];
-
-            document.getElementById('livePreviewCard').innerHTML = `
-                <img src="${escapeAttr(cover)}" class="w-full aspect-[4/3] object-cover">
-                <div class="p-4 space-y-1.5">
-                    <div class="text-[11px] text-[#f3df99]">${escapeHtml(CATEGORY_LABELS[category] || '')}</div>
-                    <div class="font-bold text-sm text-[#f5f3ee]">${escapeHtml(name)}</div>
-                    <div class="text-xs text-[#c7c0b2] line-clamp-2">${escapeHtml(desc)}</div>
-                    <div class="font-extrabold gold-text text-sm pt-1">${formatPrice(price)}</div>
-                </div>`;
+        function resetProductForm() {
+            document.getElementById('editProductId').value = '';
+            document.getElementById('productFormTitle').textContent = 'إضافة ساعة جديدة';
+            document.getElementById('productForm').reset();
+            uploadedDraftImages = [];
+            updateLivePreview();
         }
 
         async function saveProduct(e) {
             e.preventDefault();
-            const editId = document.getElementById('editProductId').value;
+            const editId = document.getElementById('editProductId').value.trim();
             const name = document.getElementById('prodName').value.trim();
             const category = document.getElementById('prodCategory').value;
             const price = Number(document.getElementById('prodPrice').value) || 0;
-            const extraUrl = document.getElementById('prodImageUrl').value.trim();
+            const url = document.getElementById('prodImageUrl').value.trim();
             const description = document.getElementById('prodDesc').value.trim();
 
-            const existingIndex = editId ? products.findIndex((p) => p.id === editId) : -1;
-            const existing = existingIndex >= 0 ? products[existingIndex] : null;
-            const images = [...uploadedDraftImages];
-            if (extraUrl && !images.includes(extraUrl)) images.unshift(extraUrl);
-            if (!images.length) images.push(...(existing?.images || [DEFAULT_PRODUCTS[0].images[0]]));
+            const existing = editId ? products.find((p) => p.id === editId) : null;
+            const images = uploadedDraftImages.length
+                ? [...uploadedDraftImages]
+                : (url ? [url] : (existing?.images || [DEFAULT_PRODUCTS[0].images[0]]));
 
-            const prodId = existing ? existing.id : `vel-${Date.now()}`;
-            deletedIds = deletedIds.filter((id) => id !== prodId);
-            saveDeletedIds();
-
-            const payload = {
-                id: prodId,
+            const productData = {
+                id: editId || `vel-${Date.now()}`,
                 name,
                 category,
                 price,
                 description,
                 images,
-                createdAt: existing ? existing.createdAt : Date.now()
+                createdAt: existing?.createdAt || Date.now()
             };
 
-            if (existingIndex >= 0) {
-                products[existingIndex] = payload;
+            deletedIds = deletedIds.filter((id) => id !== productData.id);
+            saveDeletedIds();
+
+            if (existing) {
+                products = products.map((p) => (p.id === productData.id ? productData : p));
             } else {
-                products.unshift(payload);
+                products = [productData, ...products];
             }
             persistLocalProducts();
             renderProducts();
             renderAdminProducts();
+            resetProductForm();
 
             if (cloudReady && currentUser && db) {
                 try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prodId), payload);
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'meta'), { seeded: true, cleared: false }, { merge: true });
-                    showToast(existing ? 'تم تحديث الساعة وحفظها' : 'تمت إضافة الساعة وحفظها');
-                } catch (err) {
-                    console.error(err);
-                    showToast('تم الحفظ محلياً بثبات (Firebase رفض الكتابة أو حجم الصورة)');
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', productData.id), productData);
+                    showToast('تم حفظ الساعة ومزامنتها');
+                } catch {
+                    showToast('تم الحفظ محلياً');
                 }
             } else {
-                showToast('تم الحفظ محلياً بثبات');
+                showToast('تم حفظ الساعة محلياً');
             }
-
-            resetProductForm();
         }
 
         function editProduct(id) {
@@ -1270,18 +2194,18 @@
             document.getElementById('prodName').value = p.name;
             document.getElementById('prodCategory').value = p.category;
             document.getElementById('prodPrice').value = p.price;
+            document.getElementById('prodImageUrl').value = (p.images && p.images[0]) || '';
             document.getElementById('prodDesc').value = p.description || '';
-            document.getElementById('prodImageUrl').value = '';
-            uploadedDraftImages = [...(p.images || [])];
+            uploadedDraftImages = [];
             updateLivePreview();
         }
 
         async function deleteProduct(id) {
+            products = products.filter((p) => p.id !== id);
             if (!deletedIds.includes(id)) {
                 deletedIds.push(id);
                 saveDeletedIds();
             }
-            products = products.filter((p) => p.id !== id);
             persistLocalProducts();
             renderProducts();
             renderAdminProducts();
@@ -1289,140 +2213,220 @@
             if (cloudReady && currentUser && db) {
                 try {
                     await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'meta'), {
-                        seeded: true,
-                        cleared: products.length === 0
-                    }, { merge: true });
-                    showToast('تم حذف الساعة نهائياً');
-                } catch (err) {
-                    console.error(err);
-                    showToast('انحذف من جهازك — Firebase رفض الحذف');
-                }
-            } else {
-                showToast('تم حذف الساعة محلياً');
+                } catch {}
             }
-        }
-
-        function resetProductForm() {
-            document.getElementById('productForm').reset();
-            document.getElementById('editProductId').value = '';
-            document.getElementById('productFormTitle').textContent = 'إضافة ساعة جديدة';
-            uploadedDraftImages = [];
-            updateLivePreview();
+            showToast('تم حذف الساعة');
         }
 
         function renderAdminProducts() {
             const list = document.getElementById('adminProductsList');
-            list.innerHTML = products.map((p) => `
-                <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3">
-                    <img src="${escapeAttr((p.images && p.images[0]) || DEFAULT_PRODUCTS[0].images[0])}" class="w-16 h-16 rounded-xl object-cover shrink-0">
-                    <div class="min-w-0 flex-1">
-                        <div class="font-bold text-sm text-[#f5f3ee] truncate">${escapeHtml(p.name)}</div>
-                        <div class="text-xs gold-text">${formatPrice(p.price)}</div>
-                        <div class="flex gap-2 mt-2">
-                            <button onclick="editProduct('${escapeAttr(p.id)}')" class="text-[11px] px-2.5 py-1 rounded-lg border border-[#d4af37]/40 text-[#f3df99]">تعديل</button>
-                            <button onclick="deleteProduct('${escapeAttr(p.id)}')" class="text-[11px] px-2.5 py-1 rounded-lg border border-red-400/40 text-red-300">حذف</button>
+            if (!list) return;
+            list.innerHTML = products.map((p) => {
+                const img = (p.images && p.images[0]) || DEFAULT_PRODUCTS[0].images[0];
+                return `
+                    <div class="glass-card rounded-2xl p-3 flex items-center gap-3">
+                        <img src="${escapeAttr(img)}" alt="${escapeAttr(p.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <div class="text-sm font-bold text-[#f5f3ee] truncate">${escapeHtml(p.name)}</div>
+                            <div class="text-xs gold-text">${formatPrice(p.price)}</div>
+                            <div class="flex gap-2 mt-2">
+                                <button type="button" onclick="editProduct('${escapeAttr(p.id)}')" class="px-2.5 py-1 rounded-lg border border-[#d4af37]/40 text-[11px] text-[#f3df99]">تعديل</button>
+                                <button type="button" onclick="deleteProduct('${escapeAttr(p.id)}')" class="px-2.5 py-1 rounded-lg border border-red-400/40 text-[11px] text-red-300">حذف</button>
+                            </div>
                         </div>
                     </div>
-                </div>`).join('');
+                `;
+            }).join('');
         }
 
         function exportProductsJson() {
             const area = document.getElementById('jsonSyncArea');
+            if (!area) return;
             area.value = JSON.stringify(products, null, 2);
-            area.select();
-            showToast('تم تصدير JSON');
+            showToast('تم تصدير البيانات بصيغة JSON');
         }
 
-        async function importProductsJson() {
+        function importProductsJson() {
+            const area = document.getElementById('jsonSyncArea');
+            if (!area || !area.value.trim()) return;
             try {
-                const raw = document.getElementById('jsonSyncArea').value.trim();
-                const parsed = JSON.parse(raw);
-                if (!Array.isArray(parsed)) throw new Error('Invalid');
+                const parsed = JSON.parse(area.value);
+                if (!Array.isArray(parsed)) throw new Error('Invalid format');
                 products = parsed;
-                deletedIds = [];
-                saveDeletedIds();
                 persistLocalProducts();
                 renderProducts();
                 renderAdminProducts();
-
-                if (cloudReady && currentUser && db) {
-                    for (const item of parsed) {
-                        const id = item.id || `vel-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), { ...item, id });
-                    }
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'meta'), { seeded: true, cleared: false }, { merge: true });
-                    showToast('تم استيراد الساعات ومزامنتها');
-                } else {
-                    showToast('تم استيراد الساعات محلياً');
-                }
+                showToast('تم استيراد الساعات بنجاح');
             } catch {
                 showToast('صيغة JSON غير صالحة');
             }
         }
 
-        Object.assign(window, {
-            toggleWishlistFilter, openAdminModal, closeAdminModal,
-            selectCategory, resetFilters, renderProducts,
-            toggleWishlist, openOrderModal, closeOrderModal,
-            submitOrder, copyOrderSummary, openWhatsappDirect, shareCurrentProduct, handleAdminLogin,
-            logoutAdmin, saveStoreSettings, saveProduct,
-            editProduct, deleteProduct, resetProductForm,
-            handleImageUpload, updateLivePreview,
-            exportProductsJson, importProductsJson, syncAllToCloud
-        });
+        function setupHeaderScroll() {
+            const header = document.getElementById('mainHeader');
+            const dock = document.getElementById('categoriesDockWrap');
+            let lastScrollY = window.scrollY || 0;
+            let accumulatedUp = 0;
+            let isVisibleState = true;
+            let lastToggleTime = 0;
 
-        const headerEl = document.getElementById('mainHeader');
-        const logoLink = document.getElementById('brandLogoLink');
-        let logoPressTimer = null;
-
-        if (logoLink) {
-            const startPress = () => {
-                clearTimeout(logoPressTimer);
-                logoPressTimer = setTimeout(() => {
-                    openAdminModal();
-                }, 900);
-            };
-            const cancelPress = () => clearTimeout(logoPressTimer);
-            logoLink.addEventListener('pointerdown', startPress);
-            logoLink.addEventListener('pointerup', cancelPress);
-            logoLink.addEventListener('pointerleave', cancelPress);
-            logoLink.addEventListener('pointercancel', cancelPress);
-        }
-
-        if (new URLSearchParams(window.location.search).get('admin') === '1') {
-            unlockAdminEntry();
-        }
-        let lastScrollY = window.scrollY;
-        let accumulatedUp = 0;
-
-        function setHeaderVisibility(visible) {
-            headerEl.classList.toggle('header-hidden', !visible);
-        }
-
-        window.addEventListener('scroll', () => {
-            const currentY = window.scrollY;
-            const delta = currentY - lastScrollY;
-
-            if (currentY <= 40) {
-                setHeaderVisibility(true);
-                accumulatedUp = 0;
-            } else if (delta > 6) {
-                setHeaderVisibility(false);
-                accumulatedUp = 0;
-            } else if (delta < -4) {
-                accumulatedUp += Math.abs(delta);
-                if (accumulatedUp >= 26) {
-                    setHeaderVisibility(true);
+            function setHeaderVisibility(visible) {
+                const now = Date.now();
+                if (isVisibleState === visible || now - lastToggleTime < 220) return;
+                isVisibleState = visible;
+                lastToggleTime = now;
+                if (header) {
+                    header.classList.toggle('header-hidden', !visible);
+                }
+                if (dock) {
+                    dock.classList.toggle('is-dock-hidden', !visible);
                 }
             }
-            lastScrollY = currentY;
-        }, { passive: true });
+
+            window.addEventListener('scroll', () => {
+                const currentY = window.scrollY || 0;
+                const delta = currentY - lastScrollY;
+
+                if (currentY <= 56) {
+                    setHeaderVisibility(true);
+                    accumulatedUp = 0;
+                } else if (delta > 14) {
+                    setHeaderVisibility(false);
+                    accumulatedUp = 0;
+                } else if (delta < -10) {
+                    accumulatedUp += Math.abs(delta);
+                    if (accumulatedUp >= 48) {
+                        setHeaderVisibility(true);
+                    }
+                }
+                lastScrollY = currentY;
+
+                if (!scrollCardsRaf) {
+                    scrollCardsRaf = requestAnimationFrame(updateScrollParallaxCards);
+                }
+            }, { passive: true });
+        }
+
+        function setupAdminAccess() {
+            const params = new URLSearchParams(window.location.search);
+            const adminBtn = document.getElementById('adminBtn');
+            if (params.get('admin') === '1' && adminBtn) {
+                adminBtn.classList.remove('hidden');
+            }
+
+            const logoLink = document.getElementById('brandLogoLink');
+            if (logoLink) {
+                let pressTimer = null;
+                const startPress = () => {
+                    pressTimer = setTimeout(() => {
+                        if (adminBtn) adminBtn.classList.remove('hidden');
+                        openAdminModal();
+                    }, 900);
+                };
+                const cancelPress = () => clearTimeout(pressTimer);
+                logoLink.addEventListener('pointerdown', startPress);
+                logoLink.addEventListener('pointerup', cancelPress);
+                logoLink.addEventListener('pointerleave', cancelPress);
+                logoLink.addEventListener('pointercancel', cancelPress);
+            }
+        }
+
+        function dismissIntroSplash() {
+            const splash = document.getElementById('introSplash');
+            if (!splash) return;
+            let dismissed = false;
+            const hideNow = () => {
+                if (dismissed || !splash.isConnected) return;
+                dismissed = true;
+                splash.classList.add('is-leaving');
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 820);
+            };
+            splash.onclick = hideNow;
+            clearTimeout(window.__velaroIntroTimer);
+            window.__velaroIntroTimer = setTimeout(hideNow, 2400);
+        }
+
+        function replayIntroSplash() {
+            let splash = document.getElementById('introSplash');
+            if (!splash) {
+                splash = document.createElement('div');
+                splash.id = 'introSplash';
+                splash.className = 'intro-splash';
+                splash.setAttribute('aria-hidden', 'true');
+                splash.innerHTML = `
+                    <div class="intro-arc-stage">
+                        <svg class="intro-arc-svg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="velaroArcGold" x1="40" y1="60" x2="360" y2="340" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#f3df99" stop-opacity="0.95" />
+                                    <stop offset="50%" stop-color="#d4af37" stop-opacity="0.45" />
+                                    <stop offset="100%" stop-color="#8e6d13" stop-opacity="0.05" />
+                                </linearGradient>
+                            </defs>
+                            <path class="intro-arc-outer" d="M 52 205 A 148 148 0 1 1 348 195" stroke="url(#velaroArcGold)" stroke-width="1.4" stroke-linecap="round" />
+                            <path class="intro-arc-inner" d="M 88 265 A 126 126 0 0 0 312 265" stroke="url(#velaroArcGold)" stroke-width="1.1" stroke-linecap="round" />
+                        </svg>
+                        <div class="intro-v-halo"></div>
+                        <span class="font-brand intro-v-letter gold-text">V</span>
+                        <div class="intro-v-rule"></div>
+                        <span class="font-brand intro-brand-sub">VELARO</span>
+                    </div>
+                `;
+                document.body.prepend(splash);
+            }
+            splash.style.display = 'flex';
+            splash.classList.remove('is-leaving');
+            splash.querySelectorAll('path, div, span').forEach((el) => {
+                el.style.animation = 'none';
+                void el.offsetWidth;
+                el.style.animation = '';
+            });
+            dismissIntroSplash();
+        }
+
+        Object.assign(window, {
+            showHomeView,
+            showCatalogView,
+            replayIntroSplash,
+            goToCollection,
+            openWishlistView,
+            toggleWishlistFilter,
+            selectCategory,
+            resetFilters,
+            toggleWishlist,
+            openOrderModal,
+            setModalMainImage,
+            closeOrderModal,
+            submitOrder,
+            openWhatsappDirect,
+            copyOrderSummary,
+            shareCurrentProduct,
+            openAdminModal,
+            closeAdminModal,
+            handleAdminLogin,
+            logoutAdmin,
+            saveStoreSettings,
+            handleImageUpload,
+            updateLivePreview,
+            resetProductForm,
+            saveProduct,
+            editProduct,
+            deleteProduct,
+            exportProductsJson,
+            importProductsJson,
+            syncAllToCloud
+        });
 
         applySettingsToUI();
         renderProducts();
-        syncAdminView();
-        hydrateFromIDB().then(() => initCloudSync());
+        renderWishlistPage();
+        setupHeaderScroll();
+        setupAdminAccess();
+        dismissIntroSplash();
+        hydrateFromIDB();
+        initCloudSync();
     </script>
 </body>
 </html>
