@@ -127,6 +127,34 @@
             box-shadow: 0 0 0 1px rgba(243, 223, 153, 0.35), 0 18px 36px rgba(0, 0, 0, 0.45);
         }
 
+        .category-strip {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 2px;
+        }
+        .category-strip::-webkit-scrollbar { display: none; }
+
+        .category-pill {
+            flex: 1 0 auto;
+            min-width: 148px;
+            padding: 11px 14px;
+            border-radius: 18px;
+            text-align: right;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+        .category-pill:hover {
+            transform: translateY(-2px);
+            border-color: rgba(243, 223, 153, 0.55);
+        }
+        .category-pill.active {
+            border-color: var(--gold-light);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(14, 14, 18, 0.65) 100%);
+            box-shadow: 0 0 0 1px rgba(243, 223, 153, 0.32), 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+
         .modal-backdrop {
             background: rgba(4, 4, 6, 0.78);
             backdrop-filter: blur(10px);
@@ -196,61 +224,49 @@
     </section>
 
     <!-- Categories -->
-    <section id="categoriesSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <button type="button" data-category="classic" onclick="selectCategory('classic')" class="category-card glass-card rounded-3xl p-6 text-right flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs px-3 py-1 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/30">01</span>
-                    <span class="text-xs text-[#b9b2a3]" id="count-classic">0 ساعة</span>
+    <section id="categoriesSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-2">
+        <div class="category-strip sm:grid sm:grid-cols-3 sm:gap-3">
+            <button type="button" data-category="classic" onclick="selectCategory('classic')" class="category-card category-pill glass-card flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-brand text-[#d4af37]/90">01</span>
+                        <h2 class="text-sm font-bold text-[#f5f3ee] truncate">كلاسيكي فاخر</h2>
+                    </div>
+                    <p class="hidden sm:block text-[11px] text-[#b9b2a3] truncate mt-0.5">تصاميم خالدة للمناسبات الرسمية</p>
                 </div>
-                <div>
-                    <h2 class="text-xl font-bold text-[#f5f3ee]">كلاسيكي فاخر</h2>
-                    <p class="text-xs sm:text-sm text-[#c7c0b2] mt-1">تصاميم خالدة للمناسبات والبدلات الرسمية.</p>
-                </div>
+                <span class="text-[11px] px-2 py-0.5 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/35 shrink-0" id="count-classic">0</span>
             </button>
 
-            <button type="button" data-category="skeleton" onclick="selectCategory('skeleton')" class="category-card glass-card rounded-3xl p-6 text-right flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs px-3 py-1 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/30">02</span>
-                    <span class="text-xs text-[#b9b2a3]" id="count-skeleton">0 ساعة</span>
+            <button type="button" data-category="skeleton" onclick="selectCategory('skeleton')" class="category-card category-pill glass-card flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-brand text-[#d4af37]/90">02</span>
+                        <h2 class="text-sm font-bold text-[#f5f3ee] truncate">هيكلي وجريء</h2>
+                    </div>
+                    <p class="hidden sm:block text-[11px] text-[#b9b2a3] truncate mt-0.5">تفاصيل ميكانيكية وحضور عصري</p>
                 </div>
-                <div>
-                    <h2 class="text-xl font-bold text-[#f5f3ee]">هيكلي وجريء</h2>
-                    <p class="text-xs sm:text-sm text-[#c7c0b2] mt-1">تفاصيل ميكانيكية مكشوفة وحضور عصري لافت.</p>
-                </div>
+                <span class="text-[11px] px-2 py-0.5 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/35 shrink-0" id="count-skeleton">0</span>
             </button>
 
-            <button type="button" data-category="limited" onclick="selectCategory('limited')" class="category-card glass-card rounded-3xl p-6 text-right flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs px-3 py-1 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/30">03</span>
-                    <span class="text-xs text-[#b9b2a3]" id="count-limited">0 ساعة</span>
+            <button type="button" data-category="limited" onclick="selectCategory('limited')" class="category-card category-pill glass-card flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-brand text-[#d4af37]/90">03</span>
+                        <h2 class="text-sm font-bold text-[#f5f3ee] truncate">إصدار محدود</h2>
+                    </div>
+                    <p class="hidden sm:block text-[11px] text-[#b9b2a3] truncate mt-0.5">قطع نادرة لهواة التميز</p>
                 </div>
-                <div>
-                    <h2 class="text-xl font-bold text-[#f5f3ee]">إصدار محدود</h2>
-                    <p class="text-xs sm:text-sm text-[#c7c0b2] mt-1">قطع نادرة بكميات محدودة لهواة التميز.</p>
-                </div>
+                <span class="text-[11px] px-2 py-0.5 rounded-full border border-[#d4af37]/30 text-[#f3df99] bg-black/35 shrink-0" id="count-limited">0</span>
             </button>
         </div>
     </section>
 
     <!-- Collection -->
     <section id="collectionSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-20">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-                <h3 id="collectionTitle" class="text-2xl font-bold gold-text">كل التشكيلة</h3>
-                <p id="collectionSubtitle" class="text-xs sm:text-sm text-[#c7c0b2] mt-1">اختر ساعة لعرض تفاصيلها وطلبها مباشرة عبر واتساب.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-                <select id="sortSelect" onchange="renderProducts()" class="px-3.5 py-2 rounded-2xl glass-panel text-xs sm:text-sm text-[#f5f3ee] focus:outline-none focus:border-[#f3df99]">
-                    <option value="featured" class="bg-[#111114]">الترتيب: المميزة أولاً</option>
-                    <option value="price-asc" class="bg-[#111114]">السعر: من الأقل للأعلى</option>
-                    <option value="price-desc" class="bg-[#111114]">السعر: من الأعلى للأقل</option>
-                    <option value="newest" class="bg-[#111114]">الأحدث إضافة</option>
-                </select>
-                <button id="showAllBtn" onclick="resetFilters()" class="hidden px-4 py-2 rounded-2xl border border-[#d4af37]/40 bg-black/40 hover:border-[#f3df99] text-xs sm:text-sm text-[#f3df99] transition">
-                    إظهار الكل
-                </button>
-            </div>
+        <div class="flex flex-wrap items-center justify-end gap-2 mb-6">
+            <button id="showAllBtn" onclick="resetFilters()" class="hidden px-4 py-2 rounded-2xl border border-[#d4af37]/40 bg-black/40 hover:border-[#f3df99] text-xs sm:text-sm text-[#f3df99] transition">
+                إظهار الكل
+            </button>
         </div>
 
         <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -321,6 +337,7 @@
                     <div>
                         <h3 class="text-2xl font-bold gold-text">إدارة المتجر</h3>
                         <p class="text-xs text-[#c7c0b2]">إضافة الساعات، معاينتها، تعديل الإعدادات، ومزامنة البيانات.</p>
+                        <p id="syncStatusText" class="text-[11px] text-[#d4af37] mt-1">حالة المزامنة: جاري التحقق...</p>
                     </div>
                     <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl border border-red-400/40 text-xs text-red-300 hover:bg-red-500/10">تسجيل الخروج</button>
                 </div>
@@ -381,6 +398,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h4 class="text-base font-bold text-[#f3df99]">تصدير / استيراد بيانات الساعات (JSON)</h4>
                         <div class="flex flex-wrap gap-2">
+                            <button onclick="syncAllToCloud()" class="px-3.5 py-2 rounded-xl gold-btn text-xs">مزامنة الكل للسحابة</button>
                             <button onclick="exportProductsJson()" class="px-3.5 py-2 rounded-xl border border-[#d4af37]/40 text-xs text-[#f3df99]">تصدير JSON</button>
                             <button onclick="importProductsJson()" class="px-3.5 py-2 rounded-xl border border-[#d4af37]/40 text-xs text-[#f3df99]">استيراد من الحقل</button>
                         </div>
@@ -395,13 +413,70 @@
 
     <div id="toast" class="toast-notification glass-panel px-5 py-3 rounded-2xl text-xs sm:text-sm text-[#f3df99] border border-[#d4af37]/50"></div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
         const STORAGE_KEYS = {
-            products: 'velaro_products_v1',
-            settings: 'velaro_settings_v1',
             wishlist: 'velaro_wishlist_v1',
-            adminAuth: 'velaro_admin_auth_v1'
+            adminAuth: 'velaro_admin_auth_v1',
+            localProducts: 'velaro_local_products_v1',
+            localCatalogCleared: 'velaro_local_cleared_v1',
+            deletedIds: 'velaro_deleted_ids_v1',
+            localSettings: 'velaro_local_settings_v1',
+            productsIdb: 'velaro_idb_products_v1'
         };
+
+        const IDB_NAME = 'velaro_store_db';
+        const IDB_STORE = 'kv';
+
+        function openVelaroDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error('IndexedDB not supported'));
+                    return;
+                }
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const database = req.result;
+                    if (!database.objectStoreNames.contains(IDB_STORE)) {
+                        database.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function idbGet(key) {
+            try {
+                const database = await openVelaroDB();
+                return await new Promise((resolve, reject) => {
+                    const tx = database.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(key);
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch {
+                return undefined;
+            }
+        }
+
+        async function idbSet(key, value) {
+            try {
+                const database = await openVelaroDB();
+                await new Promise((resolve, reject) => {
+                    const tx = database.transaction(IDB_STORE, 'readwrite');
+                    const req = tx.objectStore(IDB_STORE).put(value, key);
+                    req.onsuccess = () => resolve();
+                    req.onerror = () => reject(req.error);
+                });
+                return true;
+            } catch {
+                return false;
+            }
+        }
 
         const DEFAULT_SETTINGS = {
             whatsapp: '9647700000000',
@@ -452,57 +527,40 @@
             limited: 'إصدار محدود'
         };
 
-        let products = loadProducts();
-        let settings = loadSettings();
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'velaro-store';
+        const firebaseConfig = {
+            apiKey: "AIzaSyCgnOp5xwiWIZBey5yF6T5GllfLv8lqw78",
+            authDomain: "velaro-store.firebaseapp.com",
+            projectId: "velaro-store",
+            storageBucket: "velaro-store.firebasestorage.app",
+            messagingSenderId: "972457530677",
+            appId: "1:972457530677:web:23a7060dc6c2c0a661e87c",
+            measurementId: "G-J3T8Y9CFDZ"
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let cloudReady = false;
+
+        let deletedIds = loadDeletedIds();
+        let products = loadInitialProducts();
+        let settings = loadInitialSettings();
         let wishlist = loadWishlist();
         let activeCategory = null;
         let onlyWishlist = false;
         let currentOrderProductId = null;
         let uploadedDraftImages = [];
 
-        function escapeHtml(str = '') {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function escapeAttr(str = '') {
-            return escapeHtml(str).replace(/`/g, '&#96;');
-        }
-
         function showToast(message) {
             const toast = document.getElementById('toast');
+            if (!toast) return;
             toast.textContent = message;
             toast.classList.add('show');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-        }
-
-        function loadProducts() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEYS.products);
-                if (!raw) return [...DEFAULT_PRODUCTS];
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PRODUCTS];
-            } catch {
-                return [...DEFAULT_PRODUCTS];
-            }
-        }
-
-        function saveProducts() {
-            localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
-        }
-
-        function loadSettings() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEYS.settings);
-                return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
-            } catch {
-                return { ...DEFAULT_SETTINGS };
-            }
+            clearTimeout(window.__velaroToastTimer);
+            window.__velaroToastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
         }
 
         function loadWishlist() {
@@ -515,8 +573,212 @@
             }
         }
 
+        function loadInitialSettings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.localSettings);
+                return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+            } catch {
+                return { ...DEFAULT_SETTINGS };
+            }
+        }
+
+        function persistLocalSettings() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.localSettings, JSON.stringify(settings));
+            } catch {}
+            idbSet(STORAGE_KEYS.localSettings, settings);
+        }
+
+        function loadDeletedIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.deletedIds);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveDeletedIds() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.deletedIds, JSON.stringify(deletedIds));
+            } catch {}
+        }
+
+        function updateSyncStatus(text) {
+            const el = document.getElementById('syncStatusText');
+            if (el) el.textContent = `حالة المزامنة: ${text}`;
+        }
+
+        function loadInitialProducts() {
+            try {
+                const cleared = localStorage.getItem(STORAGE_KEYS.localCatalogCleared) === '1';
+                const raw = localStorage.getItem(STORAGE_KEYS.localProducts);
+                if (raw !== null) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        return parsed.filter((p) => !deletedIds.includes(p.id));
+                    }
+                }
+                if (cleared) return [];
+                return DEFAULT_PRODUCTS.filter((p) => !deletedIds.includes(p.id));
+            } catch {
+                return [...DEFAULT_PRODUCTS];
+            }
+        }
+
+        function persistLocalProducts() {
+            idbSet(STORAGE_KEYS.productsIdb, products);
+            try {
+                localStorage.setItem(STORAGE_KEYS.localProducts, JSON.stringify(products));
+                localStorage.setItem(STORAGE_KEYS.localCatalogCleared, products.length === 0 ? '1' : '0');
+            } catch {}
+        }
+
+        async function hydrateFromIDB() {
+            const savedProducts = await idbGet(STORAGE_KEYS.productsIdb);
+            if (Array.isArray(savedProducts) && savedProducts.length) {
+                const filtered = savedProducts.filter((p) => !deletedIds.includes(p.id));
+                if (filtered.length) {
+                    products = filtered;
+                    renderProducts();
+                    if (sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1') {
+                        renderAdminProducts();
+                    }
+                }
+            }
+            const savedSettings = await idbGet(STORAGE_KEYS.localSettings);
+            if (savedSettings && typeof savedSettings === 'object') {
+                settings = { ...DEFAULT_SETTINGS, ...savedSettings };
+                applySettingsToUI();
+                renderProducts();
+            }
+        }
+
+        async function initCloudSync() {
+            updateSyncStatus('جاري الاتصال بـ Firebase...');
+            if (!firebaseConfig) {
+                updateSyncStatus('محلي فقط (IndexedDB)');
+                renderProducts();
+                return;
+            }
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                cloudReady = Boolean(currentUser);
+                if (!cloudReady) {
+                    updateSyncStatus('محلي فقط (فشل تسجيل الدخول السحابي)');
+                    return;
+                }
+                updateSyncStatus('متصل ومزامن سحابياً + حفظ محلي دائم');
+
+                const metaDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'meta');
+                const productsCol = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+
+                const metaSnap = await getDoc(metaDoc);
+                if (!metaSnap.exists()) {
+                    try {
+                        for (const item of DEFAULT_PRODUCTS) {
+                            if (!deletedIds.includes(item.id)) {
+                                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', item.id), item);
+                            }
+                        }
+                        await setDoc(metaDoc, { seeded: true, cleared: false });
+                    } catch (seedErr) {
+                        console.warn('Seed skipped:', seedErr);
+                    }
+                }
+
+                onSnapshot(productsCol, (snapshot) => {
+                    const cloudItems = [];
+                    snapshot.forEach((d) => {
+                        if (!deletedIds.includes(d.id)) {
+                            cloudItems.push({ id: d.id, ...d.data() });
+                        }
+                    });
+                    if (cloudItems.length > 0) {
+                        products = cloudItems.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+                        persistLocalProducts();
+                    } else if (products.length > 0) {
+                        updateSyncStatus('محفوظ محلياً — جاري رفع الساعات للسحابة...');
+                        syncAllToCloud(true);
+                    }
+                    renderProducts();
+                    if (sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1') {
+                        renderAdminProducts();
+                    }
+                }, (error) => {
+                    console.error('Products sync error:', error);
+                    updateSyncStatus(`محفوظ محلياً (${error.code || 'خطأ قراءة السحابة'})`);
+                });
+
+                const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store');
+                onSnapshot(settingsDoc, (snap) => {
+                    if (snap.exists()) {
+                        settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+                        persistLocalSettings();
+                        applySettingsToUI();
+                        renderProducts();
+                    }
+                }, (error) => {
+                    console.error('Settings sync error:', error);
+                });
+            } catch (err) {
+                console.error('Cloud init error:', err);
+                updateSyncStatus(`محفوظ محلياً (${err.code || 'تأكد من تفعيل Anonymous Auth في Firebase'})`);
+            }
+        }
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeAttr(str = '') {
+            return escapeHtml(str);
+        }
+
+        async function syncAllToCloud(silent = false) {
+            if (!cloudReady || !currentUser || !db) {
+                if (!silent) showToast('غير متصل بـ Firebase حالياً');
+                return;
+            }
+            let uploaded = 0;
+            let failed = 0;
+            for (const item of products) {
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', item.id), item);
+                    uploaded++;
+                } catch (err) {
+                    console.error('Sync item failed:', item.id, err);
+                    failed++;
+                }
+            }
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store'), settings);
+            } catch {}
+            if (!silent) {
+                showToast(failed === 0 ? `تمت مزامنة ${uploaded} ساعة للسحابة` : `تم رفع ${uploaded} وفشل ${failed} (قد يكون حجم الصورة كبير)`);
+            }
+        }
+
         function saveWishlist() {
-            localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist));
+            try {
+                localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist));
+            } catch {}
             updateWishlistBadge();
         }
 
@@ -536,23 +798,35 @@
             document.getElementById('settingPromo').value = settings.promo || '';
         }
 
-        function saveStoreSettings() {
-            settings = {
+        async function saveStoreSettings() {
+            const newSettings = {
                 whatsapp: (document.getElementById('settingWhatsapp').value || DEFAULT_SETTINGS.whatsapp).replace(/\D/g, ''),
                 currency: (document.getElementById('settingCurrency').value || DEFAULT_SETTINGS.currency).trim(),
                 promo: (document.getElementById('settingPromo').value || DEFAULT_SETTINGS.promo).trim()
             };
-            localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+            settings = newSettings;
+            persistLocalSettings();
             applySettingsToUI();
             renderProducts();
-            showToast('تم حفظ إعدادات المتجر');
+
+            if (!cloudReady || !currentUser || !db) {
+                showToast('تم حفظ الإعدادات محلياً بثبات');
+                return;
+            }
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store'), newSettings);
+                showToast('تم حفظ الإعدادات ونشرها لجميع الزبائن');
+            } catch (err) {
+                console.error(err);
+                showToast('تم الحفظ محلياً (Firebase رفض الكتابة)');
+            }
         }
 
         function updateCategoryCounts() {
             ['classic', 'skeleton', 'limited'].forEach((cat) => {
                 const count = products.filter((p) => p.category === cat).length;
                 const el = document.getElementById(`count-${cat}`);
-                if (el) el.textContent = `${count} ساعة`;
+                if (el) el.textContent = `${count}`;
             });
         }
 
@@ -577,7 +851,6 @@
         function resetFilters() {
             activeCategory = null;
             onlyWishlist = false;
-            document.getElementById('sortSelect').value = 'featured';
             document.querySelectorAll('.category-card').forEach((card) => card.classList.remove('active'));
             renderProducts();
         }
@@ -599,37 +872,23 @@
             btn.textContent = saved ? '♥ محفوظة' : '♡ حفظ';
         }
 
-        function getSortedProducts(list) {
-            const sortBy = document.getElementById('sortSelect').value;
-            const copy = [...list];
-            if (sortBy === 'price-asc') return copy.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
-            if (sortBy === 'price-desc') return copy.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
-            if (sortBy === 'newest') return copy.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-            return copy;
-        }
-
         function renderProducts() {
             updateCategoryCounts();
             updateWishlistBadge();
 
             let filtered = [...products];
-            const titleEl = document.getElementById('collectionTitle');
             const showAllBtn = document.getElementById('showAllBtn');
 
             if (onlyWishlist) {
                 filtered = filtered.filter((p) => wishlist.includes(p.id));
-                titleEl.textContent = 'المفضلة';
                 showAllBtn.classList.remove('hidden');
             } else if (activeCategory) {
                 filtered = filtered.filter((p) => p.category === activeCategory);
-                titleEl.textContent = CATEGORY_LABELS[activeCategory] || 'التشكيلة';
                 showAllBtn.classList.remove('hidden');
             } else {
-                titleEl.textContent = 'كل التشكيلة';
                 showAllBtn.classList.add('hidden');
             }
 
-            filtered = getSortedProducts(filtered);
             const grid = document.getElementById('productsGrid');
 
             if (!filtered.length) {
@@ -696,6 +955,19 @@
             const modal = document.getElementById('orderModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+        }
+
+        function shareCurrentProduct() {
+            const product = products.find((p) => p.id === currentOrderProductId);
+            if (!product) return;
+            const text = `${product.name} - ${Number(product.price).toLocaleString('ar-IQ')} ${settings.currency}\n${window.location.href}`;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم نسخ رابط الساعة');
         }
 
         function submitOrder(e) {
@@ -776,7 +1048,7 @@
                 reader.onload = (ev) => {
                     const img = new Image();
                     img.onload = () => {
-                        const maxDim = 900;
+                        const maxDim = 640;
                         let { width, height } = img;
                         if (width > maxDim || height > maxDim) {
                             if (width > height) {
@@ -791,7 +1063,7 @@
                         canvas.width = width;
                         canvas.height = height;
                         canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-                        resolve(canvas.toDataURL('image/jpeg', 0.8));
+                        resolve(canvas.toDataURL('image/jpeg', 0.65));
                     };
                     img.src = ev.target.result;
                 };
@@ -829,7 +1101,7 @@
                 </div>`;
         }
 
-        function saveProduct(e) {
+        async function saveProduct(e) {
             e.preventDefault();
             const editId = document.getElementById('editProductId').value;
             const name = document.getElementById('prodName').value.trim();
@@ -838,34 +1110,48 @@
             const extraUrl = document.getElementById('prodImageUrl').value.trim();
             const description = document.getElementById('prodDesc').value.trim();
 
-            const existing = editId ? products.find((p) => p.id === editId) : null;
+            const existingIndex = editId ? products.findIndex((p) => p.id === editId) : -1;
+            const existing = existingIndex >= 0 ? products[existingIndex] : null;
             const images = [...uploadedDraftImages];
             if (extraUrl && !images.includes(extraUrl)) images.unshift(extraUrl);
             if (!images.length) images.push(...(existing?.images || [DEFAULT_PRODUCTS[0].images[0]]));
 
-            if (existing) {
-                existing.name = name;
-                existing.category = category;
-                existing.price = price;
-                existing.description = description;
-                existing.images = images;
-                showToast('تم تحديث الساعة');
-            } else {
-                products.unshift({
-                    id: `vel-${Date.now()}`,
-                    name,
-                    category,
-                    price,
-                    description,
-                    images,
-                    createdAt: Date.now()
-                });
-                showToast('تمت إضافة الساعة');
-            }
+            const prodId = existing ? existing.id : `vel-${Date.now()}`;
+            deletedIds = deletedIds.filter((id) => id !== prodId);
+            saveDeletedIds();
 
-            saveProducts();
+            const payload = {
+                id: prodId,
+                name,
+                category,
+                price,
+                description,
+                images,
+                createdAt: existing ? existing.createdAt : Date.now()
+            };
+
+            if (existingIndex >= 0) {
+                products[existingIndex] = payload;
+            } else {
+                products.unshift(payload);
+            }
+            persistLocalProducts();
             renderProducts();
             renderAdminProducts();
+
+            if (cloudReady && currentUser && db) {
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prodId), payload);
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'meta'), { seeded: true, cleared: false }, { merge: true });
+                    showToast(existing ? 'تم تحديث الساعة وحفظها' : 'تمت إضافة الساعة وحفظها');
+                } catch (err) {
+                    console.error(err);
+                    showToast('تم الحفظ محلياً بثبات (Firebase رفض الكتابة أو حجم الصورة)');
+                }
+            } else {
+                showToast('تم الحفظ محلياً بثبات');
+            }
+
             resetProductForm();
         }
 
@@ -883,12 +1169,31 @@
             updateLivePreview();
         }
 
-        function deleteProduct(id) {
+        async function deleteProduct(id) {
+            if (!deletedIds.includes(id)) {
+                deletedIds.push(id);
+                saveDeletedIds();
+            }
             products = products.filter((p) => p.id !== id);
-            saveProducts();
+            persistLocalProducts();
             renderProducts();
             renderAdminProducts();
-            showToast('تم حذف الساعة');
+
+            if (cloudReady && currentUser && db) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'meta'), {
+                        seeded: true,
+                        cleared: products.length === 0
+                    }, { merge: true });
+                    showToast('تم حذف الساعة نهائياً');
+                } catch (err) {
+                    console.error(err);
+                    showToast('انحذف من جهازك — Firebase رفض الحذف');
+                }
+            } else {
+                showToast('تم حذف الساعة محلياً');
+            }
         }
 
         function resetProductForm() {
@@ -922,20 +1227,43 @@
             showToast('تم تصدير JSON');
         }
 
-        function importProductsJson() {
+        async function importProductsJson() {
             try {
                 const raw = document.getElementById('jsonSyncArea').value.trim();
                 const parsed = JSON.parse(raw);
                 if (!Array.isArray(parsed)) throw new Error('Invalid');
                 products = parsed;
-                saveProducts();
+                deletedIds = [];
+                saveDeletedIds();
+                persistLocalProducts();
                 renderProducts();
                 renderAdminProducts();
-                showToast('تم استيراد الساعات بنجاح');
+
+                if (cloudReady && currentUser && db) {
+                    for (const item of parsed) {
+                        const id = item.id || `vel-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), { ...item, id });
+                    }
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'meta'), { seeded: true, cleared: false }, { merge: true });
+                    showToast('تم استيراد الساعات ومزامنتها');
+                } else {
+                    showToast('تم استيراد الساعات محلياً');
+                }
             } catch {
                 showToast('صيغة JSON غير صالحة');
             }
         }
+
+        Object.assign(window, {
+            toggleWishlistFilter, openAdminModal, closeAdminModal,
+            selectCategory, resetFilters, renderProducts,
+            toggleWishlist, openOrderModal, closeOrderModal,
+            submitOrder, shareCurrentProduct, handleAdminLogin,
+            logoutAdmin, saveStoreSettings, saveProduct,
+            editProduct, deleteProduct, resetProductForm,
+            handleImageUpload, updateLivePreview,
+            exportProductsJson, importProductsJson, syncAllToCloud
+        });
 
         const headerEl = document.getElementById('mainHeader');
         let lastScrollY = window.scrollY;
@@ -967,6 +1295,7 @@
         applySettingsToUI();
         renderProducts();
         syncAdminView();
+        hydrateFromIDB().then(() => initCloudSync());
     </script>
 </body>
 </html>
