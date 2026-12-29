@@ -933,6 +933,69 @@
                     </article>`;
             }).join('');
         }
+
+        function setModalImage(src, altText = '') {
+            const mainImg = document.getElementById('modalMainImage');
+            if (!mainImg) return;
+            mainImg.src = src || DEFAULT_PRODUCTS[0].images[0];
+            mainImg.alt = altText;
+        }
+
+        function openOrderModal(productId) {
+            const product = products.find((p) => p.id === productId);
+            if (!product) return;
+
+            currentOrderProductId = product.id;
+            const imgs = (product.images && product.images.length) ? product.images : [DEFAULT_PRODUCTS[0].images[0]];
+
+            document.getElementById('modalCategoryBadge').textContent = CATEGORY_LABELS[product.category] || 'ساعة فاخرة';
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPrice').textContent = formatPrice(product.price);
+            document.getElementById('modalDescription').textContent = product.description || '';
+
+            setModalImage(imgs[0], product.name);
+
+            const thumbs = document.getElementById('modalThumbnails');
+            thumbs.innerHTML = imgs.map((src, idx) => `
+                <button type="button" onclick="setModalImage('${escapeAttr(src)}', '${escapeAttr(product.name)}')" class="w-16 h-16 rounded-xl overflow-hidden border ${idx === 0 ? 'border-[#f3df99]' : 'border-[#d4af37]/25'} shrink-0 bg-black/40">
+                    <img src="${escapeAttr(src)}" alt="" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+
+            const fallbackBox = document.getElementById('orderFallbackBox');
+            if (fallbackBox) fallbackBox.classList.add('hidden');
+
+            syncModalWishlistButton();
+
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setHeaderVisibility(false);
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentOrderProductId = null;
+            setHeaderVisibility(true);
+        }
+
+        async function shareCurrentProduct() {
+            const product = products.find((p) => p.id === currentOrderProductId);
+            if (!product) return;
+
+            const shareText = `${product.name} - ${formatPrice(product.price)}\n${window.location.href}`;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: product.name, text: shareText, url: window.location.href });
+                    return;
+                } catch {}
+            }
+            copyTextFallback(shareText);
+            showToast('تم نسخ رابط الساعة');
+        }
+
         function buildOrderMessage() {
             const product = products.find((p) => p.id === currentOrderProductId);
             if (!product) return '';
