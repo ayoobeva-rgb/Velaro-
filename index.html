@@ -1079,6 +1079,15 @@
             const isInAppBrowser = /Instagram|FBAN|FBAV|TikTok|Line|Snapchat/i.test(navigator.userAgent || '');
             if (isInAppBrowser) {
                 window.location.href = `whatsapp://send?phone=${waPhone}&text=${encodedMsg}`;
+            } else {
+                const opened = window.open(apiUrl, '_blank', 'noopener,noreferrer');
+                if (!opened) {
+                    window.location.href = apiUrl;
+                }
+            }
+            showToast('تم تجهيز طلبك لواتساب');
+        }
+
         function isAdminEntryAllowed() {
             const params = new URLSearchParams(window.location.search);
             return params.get('admin') === '1' || sessionStorage.getItem('velaro_admin_unlocked_v1') === '1' || sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1';
