@@ -1110,6 +1110,15 @@
                 showToast('رمز الدخول غير صحيح');
             }
         }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem(STORAGE_KEYS.adminAuth);
+            document.getElementById('adminDashboardView').classList.add('hidden');
+            document.getElementById('adminLoginView').classList.remove('hidden');
+            document.getElementById('adminPassInput').value = '';
+            showToast('تم تسجيل الخروج');
+        }
+
         function handleStudioImageUpload(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
@@ -1232,33 +1241,6 @@
             renderProducts();
             renderWishlistPage();
             renderAdminProducts();
-        }
-
-        function saveProduct(e) {
-            e.preventDefault();
-            const name = document.getElementById('prodName').value.trim();
-            const category = document.getElementById('prodCategory').value;
-            const price = Number(document.getElementById('prodPrice').value) || 0;
-            const imageUrl = document.getElementById('prodImageUrl').value.trim() || DEFAULT_PRODUCTS[0].images[0];
-            const description = document.getElementById('prodDesc').value.trim() || 'ساعة فاخرة بتشطيبات دقيقة وضمان أصالة.';
-
-            if (!name) return;
-
-            const newProduct = {
-                id: 'vel-' + Date.now(),
-                name,
-                category,
-                price,
-                description,
-                images: [imageUrl]
-            };
-
-            products = [newProduct, ...products];
-            saveJson(STORAGE_KEYS.products, products);
-            e.target.reset();
-            renderProducts();
-            renderWishlistPage();
-            showToast('تمت إضافة الساعة بنجاح');
         }
 
         function dismissIntroSplash() {
