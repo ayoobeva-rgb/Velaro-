@@ -617,9 +617,15 @@
     <!-- [/LOCK:CATALOG_CATEGORIES] -->
 
     <!-- [LOCK:ORDER_MODAL] -->
-    <div id="orderModal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-4" onclick="if(event.target===this) closeOrderModal()">
-        <div class="glass-panel rounded-[2rem] w-full max-w-3xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative">
-            <button type="button" onclick="closeOrderModal()" class="absolute top-5 left-5 w-10 h-10 rounded-full border border-[#d4af37]/35 bg-black/50 text-[#f3df99] flex items-center justify-center">✕</button>
+    <div id="orderModal" class="fixed inset-0 z-[70] hidden modal-backdrop items-start sm:items-center justify-center p-3 sm:p-4 pt-24 sm:pt-4 overflow-y-auto" onclick="if(event.target===this) closeOrderModal()">
+        <div class="glass-panel rounded-[2rem] w-full max-w-3xl max-h-[calc(100vh-110px)] sm:max-h-[90vh] overflow-y-auto p-5 sm:p-8 relative my-auto">
+            <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#d4af37]/20">
+                <span class="text-xs font-bold text-[#f3df99]">تفاصيل الساعة والطلب</span>
+                <button type="button" onclick="closeOrderModal()" aria-label="إغلاق" class="px-3.5 h-10 rounded-full border border-[#d4af37]/45 bg-black/65 hover:border-[#f3df99] text-[#f3df99] text-xs font-bold flex items-center gap-1.5">
+                    <span>✕</span>
+                    <span>إغلاق</span>
+                </button>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <div class="aspect-square rounded-2xl overflow-hidden border border-[#d4af37]/25 bg-black/40">
@@ -649,9 +655,15 @@
     <!-- [/LOCK:ORDER_MODAL] -->
 
     <!-- [LOCK:ADMIN_MODAL] -->
-    <div id="adminModal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-4" onclick="if(event.target===this) closeAdminModal()">
-        <div class="glass-panel rounded-[2rem] w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative">
-            <button type="button" onclick="closeAdminModal()" class="absolute top-5 left-5 w-10 h-10 rounded-full border border-[#d4af37]/35 bg-black/50 text-[#f3df99] flex items-center justify-center">✕</button>
+    <div id="adminModal" class="fixed inset-0 z-[70] hidden modal-backdrop items-start sm:items-center justify-center p-3 sm:p-4 pt-24 sm:pt-4 overflow-y-auto" onclick="if(event.target===this) closeAdminModal()">
+        <div class="glass-panel rounded-[2rem] w-full max-w-4xl max-h-[calc(100vh-110px)] sm:max-h-[90vh] overflow-y-auto p-5 sm:p-8 relative my-auto">
+            <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#d4af37]/20">
+                <span class="text-xs font-bold text-[#f3df99]">لوحة التحكم</span>
+                <button type="button" onclick="closeAdminModal()" aria-label="إغلاق" class="px-3.5 h-10 rounded-full border border-[#d4af37]/45 bg-black/65 hover:border-[#f3df99] text-[#f3df99] text-xs font-bold flex items-center gap-1.5">
+                    <span>✕</span>
+                    <span>إغلاق</span>
+                </button>
+            </div>
 
             <div id="adminLoginView" class="max-w-md mx-auto py-8 text-center">
                 <h3 class="text-2xl font-bold gold-text mb-2">لوحة إدارة VELARO</h3>
