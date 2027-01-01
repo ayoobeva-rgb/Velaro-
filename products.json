@@ -1,16 +1,6 @@
 {
-  "updatedAt": 1798781335193,
+  "updatedAt": 1798781414963,
   "products": [
-    {
-      "id": "vel-1798781332710",
-      "name": "CITIZEN",
-      "category": "classic",
-      "price": 100000,
-      "description": "ساعة سيتيزن أوتوماتيك تيتانيوم، ميناء أخضر متدرج وهيكل أسود.",
-      "images": [
-        "./images/vel-1798781332710.jpg?v=1798781335190"
-      ]
-    },
     {
       "id": "vel-1798781256246",
       "name": "Vacheron Constantin",
@@ -48,7 +38,7 @@
       "price": 100000,
       "description": "ساعة فضية أوتوماتيك بميناء أبيض ونافذة على الماكينة.",
       "images": [
-        "./images/vel-1798781136636.jpg?v=1798781139090"
+        "./images/vel-1798781136636.jpg?v=1798781414958"
       ]
     }
   ]
