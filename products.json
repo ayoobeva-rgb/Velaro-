@@ -1,0 +1,25 @@
+{
+  "updatedAt": 1798780738763,
+  "products": [
+    {
+      "id": "vel-02",
+      "name": "VELARO Phantom Skeleton",
+      "category": "skeleton",
+      "price": 340000,
+      "description": "مينا هيكلي مكشوف يبرز دقة التروس الداخلية بحضور جريء.",
+      "images": [
+        "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=80"
+      ]
+    },
+    {
+      "id": "vel-03",
+      "name": "VELARO Royal Reserve",
+      "category": "limited",
+      "price": 420000,
+      "description": "إصدار محدود لهواة الاقتناء بتشطيبات فاخرة وعلبة عرض خاصة.",
+      "images": [
+        "https://images.unsplash.com/photo-1614164185128-e4aa99c436b7?auto=format&fit=crop&w=900&q=80"
+      ]
+    }
+  ]
+}
