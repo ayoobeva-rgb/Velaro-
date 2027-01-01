@@ -1,4 +1,15 @@
 {
-  "updatedAt": 1798781099005,
-  "products": []
+  "updatedAt": 1798781139092,
+  "products": [
+    {
+      "id": "vel-1798781136636",
+      "name": "TISSOT",
+      "category": "classic",
+      "price": 100000,
+      "description": "ساعة فضية أوتوماتيك بميناء أبيض ونافذة على الماكينة.",
+      "images": [
+        "./images/vel-1798781136636.jpg?v=1798781139090"
+      ]
+    }
+  ]
 }
