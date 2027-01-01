@@ -1,4 +1,15 @@
 {
-  "updatedAt": 1798780964290,
-  "products": []
+  "updatedAt": 1798780983446,
+  "products": [
+    {
+      "id": "vel-1798780981150",
+      "name": "TISSOT",
+      "category": "classic",
+      "price": 100000,
+      "description": "ساعة فاخرة بتشطيبات دقيقة وضمان أصالة.",
+      "images": [
+        "./images/vel-1798780981150.jpg?v=1798780983443"
+      ]
+    }
+  ]
 }
