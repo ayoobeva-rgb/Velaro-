@@ -1,26 +1,6 @@
 {
-  "updatedAt": 1798782383186,
+  "updatedAt": 1798782385262,
   "products": [
-    {
-      "id": "vel-1798781256246",
-      "name": "Vacheron Constantin",
-      "category": "limited",
-      "price": 125000,
-      "description": "ساعة كلاسيكية بميناء هيكلي ذهبي وسوار جلد بني.",
-      "images": [
-        "./images/vel-1798781256246.jpg?v=1798781258667"
-      ]
-    },
-    {
-      "id": "vel-1798781216201",
-      "name": "Hublot",
-      "category": "skeleton",
-      "price": 75000,
-      "description": "ساعة رياضية بهيكل برميلي أسود وسوار رمادي أنيق.",
-      "images": [
-        "./images/vel-1798781216201.jpg?v=1798781218963"
-      ]
-    },
     {
       "id": "vel-1798781178552",
       "name": "Bvlgari",
