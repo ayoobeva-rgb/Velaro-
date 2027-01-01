@@ -25,6 +25,18 @@
             scroll-behavior: smooth;
             overflow-x: clip;
             max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: clip;
+            max-width: 100%;
+            position: relative;
+            -webkit-overflow-scrolling: touch;
         }
 
         body {
@@ -141,8 +153,11 @@
             display: flex;
             flex-direction: column;
             opacity: 1;
-            transform: none;
+            transform: translateZ(0);
             filter: none;
+            content-visibility: auto;
+            contain-intrinsic-size: 460px;
+            transition: border-color 0.25s ease;
         }
 
         .podium-card.scroll-below,
@@ -190,76 +205,6 @@
 
         .podium-card:hover .podium-stage img {
             transform: none;
-        }
-
-        .podium-card.scroll-below {
-            opacity: 0.35;
-            transform: translate3d(0, 46px, 0) scale(0.92);
-            filter: blur(2.5px) saturate(0.75);
-        }
-
-        .podium-card.scroll-active {
-            opacity: 1;
-            transform: translate3d(0, 0, 0) scale(1);
-            filter: blur(0) saturate(1.06);
-            border-color: rgba(243, 223, 153, 0.48);
-            box-shadow: 0 26px 62px rgba(0, 0, 0, 0.84), 0 0 34px rgba(212, 175, 55, 0.14);
-        }
-
-        .podium-card.scroll-above {
-            opacity: 0;
-            transform: translate3d(0, -56px, 0) scale(0.89);
-            filter: blur(6px) brightness(0.7);
-            pointer-events: none;
-        }
-
-        .podium-card:hover {
-            transform: translateY(-6px) scale(1.015);
-            border-color: rgba(243, 223, 153, 0.65);
-            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.82), 0 0 32px rgba(212, 175, 55, 0.16);
-        }
-
-        /* على شاشات اللابتوب والكمبيوتر: كل الساعات واضحة وتبرز عند مرور الماوس */
-        @media (min-width: 1024px) {
-            .podium-card.scroll-below,
-            .podium-card.scroll-above,
-            .podium-card.scroll-active {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) scale(1);
-                filter: none;
-                pointer-events: auto;
-                border-color: rgba(212, 175, 55, 0.28);
-                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-            }
-
-            .podium-card:hover {
-                transform: translate3d(0, -8px, 0) scale(1.025) !important;
-                filter: brightness(1.06) saturate(1.08) !important;
-                border-color: rgba(243, 223, 153, 0.75) !important;
-                box-shadow: 0 30px 68px rgba(0, 0, 0, 0.86), 0 0 36px rgba(212, 175, 55, 0.22) !important;
-                z-index: 20;
-            }
-        }
-
-        .podium-stage {
-            position: relative;
-            margin: 10px 10px 0 10px;
-            aspect-ratio: 1 / 1.05;
-            border-radius: 1.2rem;
-            overflow: hidden;
-            background: #060608;
-            border: 1px solid rgba(243, 223, 153, 0.22);
-        }
-
-        .podium-stage img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.65s ease;
-        }
-
-        .podium-card:hover .podium-stage img {
-            transform: scale(1.07);
         }
 
         .podium-dock {
@@ -1026,7 +971,6 @@
                 showAllBtn.classList.add('hidden');
             }
             grid.innerHTML = filtered.map((p) => renderCardHtml(p, false)).join('');
-            initCinematicScrollCards();
         }
 
         function renderWishlistPage() {
@@ -1330,81 +1274,6 @@
             clearTimeout(window.__velaroIntroTimer);
             window.__velaroIntroTimer = setTimeout(hideNow, 2400);
         }
-
-        let __cardScrollObserver = null;
-        let __cardScrollRaf = null;
-
-        function updateCardScrollStates() {
-            const cards = Array.from(document.querySelectorAll('#productsGrid .podium-card'));
-            if (!cards.length) return;
-
-            // إلغاء التغبيش على شاشات اللابتوب/الكمبيوتر حتى تبقى كل البطاقات واضحة
-            if (window.innerWidth >= 1024) {
-                cards.forEach((card) => {
-                    card.classList.remove('scroll-above', 'scroll-active', 'scroll-below');
-                });
-                return;
-            }
-
-            const vh = window.innerHeight || 900;
-            const focusCenter = vh * 0.52;
-
-            let closestIdx = 0;
-            let closestDist = Infinity;
-
-            cards.forEach((card, idx) => {
-                const rect = card.getBoundingClientRect();
-                const center = rect.top + rect.height * 0.5;
-                const dist = Math.abs(center - focusCenter);
-                if (dist < closestDist) {
-                    closestDist = dist;
-                    closestIdx = idx;
-                }
-            });
-
-            cards.forEach((card, idx) => {
-                const rect = card.getBoundingClientRect();
-                card.classList.remove('scroll-above', 'scroll-active', 'scroll-below');
-                if (idx === closestIdx) {
-                    card.classList.add('scroll-active');
-                } else if (rect.top < focusCenter - rect.height * 0.45) {
-                    card.classList.add('scroll-above');
-                } else {
-                    card.classList.add('scroll-below');
-                }
-            });
-        }
-
-        function initCinematicScrollCards() {
-            const cards = document.querySelectorAll('#productsGrid .podium-card');
-            if (!cards.length) return;
-
-            if (__cardScrollObserver) {
-                __cardScrollObserver.disconnect();
-            }
-
-            if ('IntersectionObserver' in window) {
-                __cardScrollObserver = new IntersectionObserver(() => {
-                    if (__cardScrollRaf) cancelAnimationFrame(__cardScrollRaf);
-                    __cardScrollRaf = requestAnimationFrame(updateCardScrollStates);
-                }, {
-                    threshold: [0, 0.15, 0.35, 0.65, 0.9],
-                    rootMargin: '-6% 0px -6% 0px'
-                });
-                cards.forEach((card) => __cardScrollObserver.observe(card));
-            }
-
-            requestAnimationFrame(updateCardScrollStates);
-        }
-
-        window.addEventListener('scroll', () => {
-            if (__cardScrollRaf) cancelAnimationFrame(__cardScrollRaf);
-            __cardScrollRaf = requestAnimationFrame(updateCardScrollStates);
-        }, { passive: true });
-
-        window.addEventListener('resize', () => {
-            requestAnimationFrame(updateCardScrollStates);
-        }, { passive: true });
 
         const brandLogoLink = document.getElementById('brandLogoLink');
         if (brandLogoLink) {
