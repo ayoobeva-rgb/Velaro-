@@ -716,6 +716,21 @@
                     </div>
                 </div>
 
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#d4af37]/20">
+                    <div>
+                        <label class="block text-xs text-[#c7c0b2] mb-1">GitHub Owner</label>
+                        <input id="settingGhOwner" type="text" placeholder="velaro66" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-[#c7c0b2] mb-1">GitHub Repo</label>
+                        <input id="settingGhRepo" type="text" placeholder="velaro66" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-[#c7c0b2] mb-1">GitHub Token</label>
+                        <input id="settingGhToken" type="password" placeholder="ghp_..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-[#d4af37]/25 text-sm text-[#f5f3ee]">
+                    </div>
+                </div>
+
                 <button type="button" onclick="saveStoreSettings()" class="px-5 py-2.5 rounded-xl gold-btn text-xs">حفظ الإعدادات</button>
 
                 <form onsubmit="saveProduct(event)" class="glass-card rounded-2xl p-5 space-y-3">
@@ -771,7 +786,12 @@
             instagram: 'https://www.instagram.com/velaro.66?avpt=NG8xa3plc2tobzc4',
             facebook: 'https://www.facebook.com/share/1HnC1fTJGJ/?mibextid=wwXIfr',
             tiktok: 'https://www.tiktok.com/@velaro.6?_r=1&_t=ZS-9Cd0M8xJthg',
-            phone: '+9647856098704'
+            phone: '+9647856098704',
+            ghOwner: 'velaro66',
+            ghRepo: 'velaro66',
+            ghBranch: 'main',
+            ghPath: 'index.html',
+            ghToken: ''
         };
 
         const DEFAULT_PRODUCTS = [
@@ -858,13 +878,15 @@
             document.getElementById('settingWhatsapp').value = settings.whatsapp || '';
             document.getElementById('settingCurrency').value = settings.currency || 'د.ع';
             document.getElementById('settingPromo').value = settings.promo || '';
-            document.getElementById('settingInstagram').value = settings.instagram || DEFAULT_SETTINGS.instagram;
-            document.getElementById('settingFacebook').value = settings.facebook || DEFAULT_SETTINGS.facebook;
-            document.getElementById('settingTiktok').value = settings.tiktok || DEFAULT_SETTINGS.tiktok;
-            document.getElementById('settingPhone').value = settings.phone || DEFAULT_SETTINGS.phone;
-
             const igUrl = (settings.instagram || DEFAULT_SETTINGS.instagram).trim();
             const fbUrl = (settings.facebook || DEFAULT_SETTINGS.facebook).trim();
+            document.getElementById('settingInstagram').value = igUrl;
+            document.getElementById('settingFacebook').value = fbUrl;
+            document.getElementById('settingTiktok').value = settings.tiktok || DEFAULT_SETTINGS.tiktok;
+            document.getElementById('settingPhone').value = settings.phone || DEFAULT_SETTINGS.phone;
+            document.getElementById('settingGhOwner').value = settings.ghOwner || DEFAULT_SETTINGS.ghOwner;
+            document.getElementById('settingGhRepo').value = settings.ghRepo || DEFAULT_SETTINGS.ghRepo;
+            document.getElementById('settingGhToken').value = settings.ghToken || '';
             const ttUrl = (settings.tiktok || DEFAULT_SETTINGS.tiktok).trim();
             const cleanPhone = (settings.phone || DEFAULT_SETTINGS.phone).replace(/[^\d+]/g, '');
 
@@ -902,7 +924,10 @@
                 instagram: (document.getElementById('settingInstagram').value || DEFAULT_SETTINGS.instagram).trim(),
                 facebook: (document.getElementById('settingFacebook').value || DEFAULT_SETTINGS.facebook).trim(),
                 tiktok: (document.getElementById('settingTiktok').value || DEFAULT_SETTINGS.tiktok).trim(),
-                phone: (document.getElementById('settingPhone').value || DEFAULT_SETTINGS.phone).trim()
+                phone: (document.getElementById('settingPhone').value || DEFAULT_SETTINGS.phone).trim(),
+                ghOwner: (document.getElementById('settingGhOwner').value || DEFAULT_SETTINGS.ghOwner).trim(),
+                ghRepo: (document.getElementById('settingGhRepo').value || DEFAULT_SETTINGS.ghRepo).trim(),
+                ghToken: (document.getElementById('settingGhToken').value || '').trim()
             };
             saveJson(STORAGE_KEYS.settings, settings);
             applySettingsToUI();
@@ -1181,7 +1206,83 @@
             renderProducts();
             renderWishlistPage();
             renderAdminProducts();
+            syncProductsToGithub('Delete VELARO watch');
             showToast('تم حذف الساعة');
+        }
+
+        function toBase64Utf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        function fromBase64Utf8(b64) {
+            const bin = atob(b64.replace(/\n/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+
+        async function syncProductsToGithub(commitMessage) {
+            const owner = (settings.ghOwner || DEFAULT_SETTINGS.ghOwner).trim();
+            const repo = (settings.ghRepo || DEFAULT_SETTINGS.ghRepo).trim();
+            const token = (settings.ghToken || '').trim();
+            const branch = (settings.ghBranch || DEFAULT_SETTINGS.ghBranch).trim();
+            const path = (settings.ghPath || DEFAULT_SETTINGS.ghPath).trim();
+            if (!owner || !repo || !token) return;
+
+            try {
+                const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(path)}`;
+                const headers = {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github+json'
+                };
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+                if (!getRes.ok) {
+                    showToast('تحقق من إعدادات GitHub Token');
+                    return;
+                }
+                const fileData = await getRes.json();
+                const currentHtml = fromBase64Utf8(fileData.content || '');
+                const marker = 'const DEFAULT_PRODUCTS = ';
+                const startIdx = currentHtml.indexOf(marker);
+                if (startIdx === -1) return;
+                const arrayStart = currentHtml.indexOf('[', startIdx);
+                let depth = 0;
+                let endIdx = -1;
+                for (let i = arrayStart; i < currentHtml.length; i++) {
+                    const ch = currentHtml[i];
+                    if (ch === '[') depth++;
+                    else if (ch === ']') {
+                        depth--;
+                        if (depth === 0) {
+                            endIdx = i + 1;
+                            break;
+                        }
+                    }
+                }
+                if (endIdx === -1) return;
+
+                const updatedHtml = currentHtml.slice(0, arrayStart) + JSON.stringify(products, null, 4) + currentHtml.slice(endIdx);
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: { ...headers, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: commitMessage || 'Update VELARO watches',
+                        content: toBase64Utf8(updatedHtml),
+                        sha: fileData.sha,
+                        branch
+                    })
+                });
+                if (putRes.ok) {
+                    showToast('تم نشر الساعات لكل المتصفحات والزبائن');
+                } else {
+                    showToast('فشل النشر التلقائي إلى GitHub');
+                }
+            } catch {
+                showToast('تعذر الاتصال بـ GitHub');
+            }
         }
 
         function copyProductsForGithub() {
@@ -1256,6 +1357,7 @@
             renderProducts();
             renderWishlistPage();
             renderAdminProducts();
+            syncProductsToGithub(existing ? 'Update VELARO watch' : 'Add VELARO watch');
         }
 
         function dismissIntroSplash() {
